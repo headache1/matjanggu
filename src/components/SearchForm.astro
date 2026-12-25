@@ -17,7 +17,7 @@ const { value = '', autofocus = false } = Astro.props;
       aria-describedby="search-help search-status"
       type="search"
       value={value}
-      placeholder="예: 세탁기 추천해 줘"
+      placeholder="예: 베이커리 추천해 줘"
       minlength="2"
       maxlength={MAX_QUESTION}
       required
@@ -26,7 +26,7 @@ const { value = '', autofocus = false } = Astro.props;
     />
     <button class="btn btn-primary" type="submit" disabled>질문 찾기</button>
   </div>
-  <p class="muted small" id="search-help">질문만 60자 안으로 적어 주세요. 답은 다음 화면에 붙여넣습니다.</p>
+  <p class="muted small" id="search-help">질문은 60자까지, 받은 답은 다음 화면에 붙여넣으세요.</p>
   <p role="status" class="small" id="search-status"></p>
   <button type="button" class="btn" id="discard" hidden>보관한 답 지우기</button>
   <noscript>검색하려면 자바스크립트를 켜거나 <a href="/#topics">주제를 직접 고르세요.</a></noscript>

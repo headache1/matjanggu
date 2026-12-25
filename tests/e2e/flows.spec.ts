@@ -245,6 +245,14 @@ test('a missing name can be corrected from the counts or the table', async ({ pa
   await expect(page.locator('.verdict-missing')).toContainText('이 답에서 찾지 못한 이름');
   await expect(missing).toContainText('답에서 못 찾음');
   await expect(missing.locator('b')).toHaveText('3');
+  await expect(missing.locator('.finding-name')).toHaveCount(3);
+  await expect(missing.locator('.names-readout')).toContainText('예시커피 바다');
+  for (const row of await missing.locator('.finding-name').all()) {
+    const saidBy = await row.locator('.on').count();
+    const panel = await row.locator('.meter i').count();
+    expect(panel).toBeGreaterThan(0);
+    await expect(row.locator('.counts')).toHaveText(`${saidBy} / ${panel}곳`);
+  }
   await expect(help).toBeHidden();
   await missing.click();
   await expect(help).toBeFocused();
@@ -252,6 +260,7 @@ test('a missing name can be corrected from the counts or the table', async ({ pa
   await expect(help).toContainText('체크해 주세요');
   await page.getByRole('checkbox', { name: /예시커피 바다/ }).check();
   await expect(missing.locator('b')).toHaveText('2');
+  await expect(missing.locator('.names-readout')).not.toContainText('예시커피 바다');
   await expect(page.locator('.verdict-missing')).not.toContainText('예시커피 바다');
   await expect(page.locator('[data-view="mine"]')).toHaveText('내 답 2');
   await page.locator('[data-view="all"]').click();

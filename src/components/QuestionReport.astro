@@ -64,11 +64,12 @@ const stats = [
 
   <section class="wrap checker-wrap" aria-labelledby="checker-title" id="checker" data-mode="preview">
     <noscript>답을 맞춰 보려면 자바스크립트를 켜 주세요. 아래에서 전체 기록을 볼 수 있어요.</noscript>
-    <div class="checker card">
-      <h2 id="checker-title" class="checker-title">② 받은 답 붙여넣기</h2>
-      <p class="muted small checker-help">붙여넣은 글은 이 브라우저 안에서만 읽습니다.</p>
+    <div class="checker">
+      <h2 id="checker-title" class="checker-title">받은 답 붙여넣기</h2>
+      <p class="context-question">{q.text}</p>
+      <p class="muted small checker-help">붙여넣은 글은 이 브라우저 안에서만 읽어요.</p>
       <div class="checker-row">
-        <label for="asked" class="small">어느 AI에게 받았나요? (선택)</label>
+        <label for="asked" class="small">답변을 받은 AI (선택)</label>
         <select id="asked" aria-describedby="model-note">
           <option value="">선택 안 함</option>
           {surfaces.map((s) => <option value={s.modelId}>{s.name}</option>)}
@@ -90,7 +91,7 @@ const stats = [
         <div class="stats">
           {stats.map(([tag, label, range]) => (
             <button type="button" data-stat={tag}>
-              <b>0</b><strong>{label}</strong><small>{range}</small>
+              <strong>{label} <b>0</b></strong><small>{range}</small><span class="names-readout"></span>
             </button>
           ))}
         </div>
@@ -111,7 +112,7 @@ const stats = [
       {
         view.examples.length > 0 && (
           <div class="examples">
-            <p class="small muted examples-label">받은 답이 없나요? 이번 주 AI 답에 나온 이름으로 해 보세요.</p>
+            <p class="small muted examples-label">이번 주 답변으로 비교해 보기</p>
             <div class="example-buttons">
               {view.examples.map((e) => (
                 <button type="button" class="btn example-btn" data-example={e.modelId}>
@@ -258,7 +259,7 @@ const stats = [
 
 <style>
   .report-head {
-    padding-top: 24px;
+    padding-top: 36px;
     display: grid;
     gap: 8px;
   }
@@ -298,22 +299,24 @@ const stats = [
   }
   :global(html:not(.js)) .checker { display: none; }
   .checker {
-    padding: 18px 16px;
+    padding: 20px 0;
     display: grid;
     gap: 12px;
-    border-color: var(--line-strong);
+    border-block: 1px solid var(--line-strong);
   }
   .checker > * {
     min-width: 0;
   }
   @media (min-width: 560px) {
     .checker {
-      padding: 24px;
+      padding: 24px 0;
     }
   }
   .checker-title {
-    font-size: 19px;
+    font-size: 22px;
   }
+  .context-question { display:none; }
+  #checker:target .context-question { display:block; margin:0 0 8px; font-size:18px; font-weight:690; color:var(--accent); grid-row:1; }
   .checker-help {
     margin: -6px 0 0;
   }
@@ -332,26 +335,37 @@ const stats = [
   .answer-label, .result-title { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   .answer-label { min-height: 44px; margin: -8px 0; }
   #clear { font: inherit; font-size: 14px; min-height: 44px; color: var(--ink-2); background: transparent; border: none; cursor: pointer; text-decoration: underline; }
-  #answer { min-height: 100px; }
+  #answer { min-height: 96px; padding:14px; line-height:1.55; background:var(--surface); }
   #caution, #model-note { margin: 0; }
-  .verdict { padding: 16px; display: grid; gap: 10px; background: var(--surface-2); border: 1px dashed var(--ink-3); border-radius: var(--radius-sm); }
-  [data-mode="mine"] .verdict, [data-mode="shared"] .verdict { background: var(--accent-soft); border: 1px solid var(--accent); }
-  #find-name { justify-self: start; }
-  .verdict-headline { font-size: 20px; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .stats button { font: inherit; font-size: 14px; color: inherit; display: grid; justify-items: center; align-content: start; background: transparent; padding: 4px 8px; border: none; }
-  .stats button + button { border-left: 1px solid var(--line-strong); }
-  .stats button:enabled { cursor: pointer; }
-  .stats button:enabled strong { text-decoration: underline; text-underline-offset: 3px; }
-  .stats button:enabled:hover { background: var(--surface); }
-  .stats b { font-size: 30px; line-height: 1.2; font-variant-numeric: tabular-nums; }
-  .stats small { font-size: 13px; text-wrap: balance; }
-  .verdict-missing { color: inherit; }
-  #mark-key { display: flex; gap: 12px; }
-  @media(max-width:559px) {
-    .stats { grid-template-columns: repeat(2,1fr); row-gap: 10px; }
-    .stats button + button:nth-child(3) { border-left: 0; }
-    .verdict { padding: 12px; }
+  .verdict { padding: 18px 0 4px; border-top:2px solid var(--ink); }
+  #find-name { margin-top: 8px; }
+  .verdict-headline { font-size: 22px; font-weight:760; margin:4px 0 14px; }
+  .stats { display:grid; border-bottom:1px solid var(--line-strong); }
+  .stats button {
+    display:grid; grid-template-columns:125px 1fr; text-align:left; align-items:center;
+    gap:3px 18px; padding:12px; background:transparent; border:0; border-top:1px solid var(--line);
+    color:var(--ink); font:inherit; letter-spacing:inherit; min-height:50px;
+  }
+  .stats button:enabled { cursor:pointer; }
+  .stats button:enabled:hover { background:var(--surface-2); }
+  .stats button:disabled { color:var(--ink-3); }
+  .stats b { margin-left:4px; font-variant-numeric:tabular-nums; }
+  .stats small { grid-column:1; font-size:13px; color:var(--ink-2); }
+  .stats button[data-stat="missing"]:enabled { color:var(--accent); background:var(--accent-soft); }
+  .names-readout { grid-column:2; grid-row:1 / 3; display:grid; gap:6px; font-size:16px; font-weight:640; }
+  .names-readout :global(.finding-name) { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .names-readout :global(.counts) { flex:none; font-variant-numeric:tabular-nums; white-space:nowrap; display:flex; align-items:center; gap:12px; }
+  .names-readout :global(.meter) { display:flex; gap:3px; width:126px; }
+  .names-readout :global(.meter i) { height:9px; background:var(--line-strong); flex:1; border-radius:1.5px; }
+  .names-readout :global(.meter i.on) { background:currentColor; }
+  .verdict-missing { margin:14px 0 0; font-weight:580; }
+  #mark-key { display:flex; gap:12px; }
+  @media(max-width:600px) {
+    .stats button { padding:11px 6px; gap:7px; grid-template-columns:auto 1fr; }
+    .stats small { grid-column:2; text-align:right; }
+    .names-readout { grid-row:2; grid-column:1 / -1; font-size:15px; }
+    .names-readout :global(.meter) { width:70px; gap:2px; }
+    .stats button:disabled .names-readout { display:none; }
   }
   .share {
     display: grid;

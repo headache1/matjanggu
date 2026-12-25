@@ -160,14 +160,17 @@ export function mountAnswerBox(): void {
       verdictEl.querySelector('.verdict-headline')!.textContent = '';
       verdictEl.querySelector('.verdict-missing')!.textContent = '';
       document.getElementById('result-label')!.textContent = '';
-      stats.forEach((b) => (b.querySelector('b')!.textContent = '0'));
+      stats.forEach((b) => {
+        b.querySelector('b')!.textContent = '0';
+        b.querySelector('.names-readout')!.replaceChildren();
+      });
       return;
     }
     const verdict = buildVerdict(ids, brands, data.surfaces, { askedModelId: asked.value });
     const comparable = ids.length > 0 && (brands[0]?.panel ?? 0) >= 3;
     document.getElementById('result-label')!.textContent =
       mode === 'example'
-        ? `예시 · ${source?.name} 답에 나온 이름 (${shortDate(data.weekStart)} 시작 주)`
+        ? `${source?.name} 예시 · ${shortDate(data.weekStart)}`
         : mode === 'shared' && !text.trim()
           ? '공유받은 이름을 맞춰 본 결과'
           : '내 답을 맞춰 본 결과';
@@ -185,6 +188,29 @@ export function mountAnswerBox(): void {
       const count = counts[button.dataset.stat as keyof typeof counts];
       button.querySelector('b')!.textContent = String(count);
       button.disabled = !count;
+      const rows = verdict[button.dataset.stat as 'together' | 'split' | 'solo' | 'missing'];
+      const list = button.querySelector('.names-readout')!;
+      list.replaceChildren();
+      for (const brand of rows.slice(0, 3)) {
+        const row = document.createElement('span');
+        row.className = 'finding-name';
+        const name = document.createElement('span');
+        name.textContent = brand.name;
+        const counts = document.createElement('span');
+        counts.className = 'counts';
+        const meter = document.createElement('span');
+        meter.className = 'meter';
+        meter.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < brand.panel; i++) {
+          const tick = document.createElement('i');
+          if (i < brand.saidBy) tick.className = 'on';
+          meter.append(tick);
+        }
+        counts.append(meter, `${brand.saidBy} / ${brand.panel}곳`);
+        row.append(name, counts);
+        list.append(row);
+      }
+      if (count > 3) list.append(`외 ${count - 3}개 더 보기`);
     }
     const line = verdictEl.querySelector<HTMLElement>('.verdict-missing')!;
     line.hidden = !verdict.missingLine;

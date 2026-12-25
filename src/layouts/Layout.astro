@@ -23,6 +23,7 @@ const repo = repoUrl();
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" href="/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <script is:inline>document.documentElement.classList.add('js');</script>
@@ -50,7 +51,7 @@ const repo = repoUrl();
     <header class="site-header">
       <div class="wrap wrap-wide header-inner">
         <a class="brand" href="/" aria-label="맞장구 첫 화면">
-          <span class="brand-mark" aria-hidden="true">맞</span>
+          <img src="/favicon.svg" alt="" width="34" height="34" />
           <span class="brand-name">맞장구</span>
         </a>
         <nav aria-label="주요 메뉴" class="nav">
@@ -102,7 +103,7 @@ const repo = repoUrl();
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 60px;
+    min-height: 68px;
     gap: 12px;
   }
   .brand {
@@ -110,19 +111,10 @@ const repo = repoUrl();
     align-items: center;
     gap: 8px;
     text-decoration: none;
-    font-weight: 800;
-    font-size: 19px;
+    font-weight: 890;
+    font-size: 24px;
+    letter-spacing: -.07em;
     min-height: 44px;
-  }
-  .brand-mark {
-    display: inline-grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-size: 16px;
   }
   .nav {
     display: flex;
@@ -139,6 +131,10 @@ const repo = repoUrl();
   }
   .nav a:hover {
     color: var(--ink);
+  }
+  @media (max-width: 480px) {
+    .nav a { font-size: 14px; padding-inline: 5px; }
+    .brand { font-size: 21px; gap: 5px; }
   }
   .site-footer {
     border-top: 1px solid var(--line);
