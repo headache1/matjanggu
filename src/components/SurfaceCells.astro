@@ -1,0 +1,21 @@
+---
+import { dotFor } from '../lib/domain/agreement';
+import type { DisplaySurface } from '../lib/view/surfaceNames';
+import type { Cell } from '../lib/domain/types';
+interface Props { surfaces: DisplaySurface[]; cells: Cell[] }
+const { surfaces, cells } = Astro.props;
+---
+{surfaces.map((s) => {
+  const cell = cells.find((c) => c.modelId === s.modelId);
+  const dot = dotFor(cell);
+  const desc = cell?.trials ? `${cell.trials}번 중 ${cell.mentions}번` : '측정 안 됨';
+  return (
+    <td role="cell" class="ai" title={`${s.name}, ${desc}`}>
+      <span class="visually-hidden">{s.name}, {desc}</span>
+      <span aria-hidden="true" class="count">
+        <i class={`dot dot-${dot}`} />
+        {cell?.trials && cell.trials !== 4 ? `${cell.mentions}/${cell.trials}` : cell?.mentions || ''}
+      </span>
+    </td>
+  );
+})}

@@ -1,0 +1,69 @@
+---
+export const prerender = false;
+
+import Layout from '../../layouts/Layout.astro';
+import QuestionReport from '../../components/QuestionReport.astro';
+import StateNotice from '../../components/StateNotice.astro';
+import { loadSnapshot } from '../../lib/data/snapshot';
+import { isValidSlug, readLiveQuestion } from '../../lib/data/live';
+import { viewFor } from '../../lib/view/context';
+import { GenRankError } from '../../lib/genrank/errors';
+import { secondsUntilNextRefresh } from '../../lib/domain/week';
+
+const slug = Astro.params.slug ?? '';
+const { manifest, questions } = loadSnapshot();
+
+// One cached copy per question: anything after "?" (old share links, tracking tags) is moved
+// into the "#" part, which the page script reads and the server never sees.
+const legacy = new URLSearchParams();
+for (const name of ['mine', 'ai']) {
+  const v = Astro.url.searchParams.get(name);
+  if (v) legacy.set(name, v);
+}
+const hash = legacy.size > 0 ? `#${legacy.toString()}` : '';
+if (questions.has(slug)) return Astro.redirect(`/q/${slug}${hash}`, 302);
+if (Astro.url.search) return Astro.redirect(`/live/${encodeURIComponent(slug)}${hash}`, 302);
+
+let error: unknown = null;
+let result: Awaited<ReturnType<typeof readLiveQuestion>> | null = null;
+if (!isValidSlug(slug)) {
+  error = new GenRankError('NOT_FOUND', 'Malformed question slug');
+} else {
+  try {
+    result = await readLiveQuestion(slug);
+  } catch (err) {
+    error = err;
+  }
+}
+
+if (result) {
+  const ttl = secondsUntilNextRefresh(new Date());
+  Astro.response.headers.set('Cache-Control', 'public, max-age=300');
+  // A page missing an extra part is kept only briefly, so the next visit can fill it in.
+  const cdn = result.partial ? 'public, s-maxage=300' : `public, s-maxage=${ttl}, stale-while-revalidate=86400`;
+  Astro.response.headers.set('CDN-Cache-Control', cdn);
+} else {
+  Astro.response.headers.set('Cache-Control', 'no-store');
+  const code = error instanceof GenRankError ? error.code : '';
+  Astro.response.status = code === 'NOT_FOUND' || code === 'GONE' ? 404 : code === 'NO_KEY' ? 200 : 503;
+}
+
+const view = result ? viewFor(result.record, result.category) : null;
+---
+
+{
+  view && result ? (
+    <Layout
+      title={view.record.question.text}
+      description={`“${view.record.question.text}” — AI 여러 곳이 말한 이름을 맞춰 봅니다.`}
+      weekStart={view.record.weekStart}
+      stale={result.stale}
+    >
+      <QuestionReport view={view} example={manifest.source === 'fixtures'} methodologyVersion={manifest.methodologyVersion} stale={result.stale} live />
+    </Layout>
+  ) : (
+    <Layout title="불러오지 못했어요" description="질문 기록을 불러오지 못했습니다.">
+      <StateNotice error={error} retryHref={`/live/${encodeURIComponent(slug)}`} />
+    </Layout>
+  )
+}

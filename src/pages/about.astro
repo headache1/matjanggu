@@ -1,0 +1,121 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { loadSnapshot } from '../lib/data/snapshot';
+import { weekLabel } from '../lib/domain/week';
+import { repoUrl } from '../site';
+
+import { displaySurfaces } from '../lib/view/surfaceNames';
+const { manifest } = loadSnapshot();
+const surfaces = displaySurfaces(manifest.surfaces);
+const repo = repoUrl() ?? 'https://github.com/headache1/matjanggu';
+---
+
+<Layout title="숫자 읽는 법" description="맞장구가 쓰는 GenRank.com 데이터, 계산 방법, 한계를 설명합니다.">
+  <article class="wrap about">
+    <h1>숫자 읽는 법</h1>
+
+    <section>
+      <h2>어디서 온 숫자인가요</h2>
+      <p>
+        모든 숫자는 <a href="https://www.genrank.com/ko-kr" rel="noopener">GenRank.com</a> API에서 왔습니다. GenRank.com은 사람들이 AI에게 묻는 질문을
+        AI 서비스 {manifest.surfaces.length}곳({surfaces.map((s) => s.name).join(', ')})에 매주 그대로 묻고, 답에 나온 이름을 셉니다.
+        맞장구는 매주 그 기록 가운데 일부 주제를 받아 저장하고, 저장하지 않은 질문은 누가 열 때 그때 읽습니다.
+      </p>
+      <ul>{surfaces.filter((s) => s.modelName).map((s) => <li>{s.name} 측정 모델 · {s.modelName}</li>)}</ul>
+      <p>앱에서 선택한 모델에 따라 답이 다를 수 있습니다.</p>
+      <p>
+        지금 화면의 측정 주: <strong>{weekLabel(manifest.weekStart)}</strong> · 방법론 {manifest.methodologyVersion}.
+        한국어 지수는 매주 일요일에 새 주가 시작되고, 맞장구는 측정이 끝난 뒤 월요일 아침에 갱신합니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>점과 횟수</h2>
+      <p>
+        이름마다 AI별로 <strong>최근 4주 동안 물은 횟수 중 그 이름을 말한 횟수</strong>를 적습니다(예: 4회 중 3회). 비율을 쓸 때는 항상 무엇으로 나눴는지 함께 씁니다.
+      </p>
+      <ul>
+        <li>꽉 찬 점: 물은 횟수의 절반 이상 말함</li>
+        <li>반 점: 한 번 이상, 절반 미만으로 말함</li>
+        <li>가로선은 한 번도 말하지 않은 경우, 점선 원은 측정하지 않은 경우입니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>함께 말함 · 엇갈림 · 한 곳만</h2>
+      <p>이 분류는 맞장구가 횟수로 나눈 것이며, GenRank.com의 결과가 아닙니다.</p>
+      <ul>
+        <li><strong>함께 말함</strong>: 측정된 AI 가운데 3분의 2 이상(6곳이면 4곳 이상)이 4주 안에 한 번 이상 말한 이름</li>
+        <li><strong>한 곳만</strong>: AI 한 곳만 말한 이름</li>
+        <li><strong>엇갈림</strong>: 그 사이</li>
+        <li><strong>기록 적음</strong>: 측정된 AI가 3곳보다 적은 질문</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>주별로 말한 AI 수</h2>
+      <p>현재 비교하는 AI 중 그 주에 기록이 있는 곳을 분모로 씁니다. 예를 들어 2/5는 그 주에 측정한 5곳 중 2곳이 말한 경우입니다. 측정이 끝난 AI와 이전 모델은 빼고, ‘이번 주 처음’은 표시한 기간의 모든 기록을 확인합니다.</p>
+    </section>
+
+    <section>
+      <h2>붙여넣은 답은 어떻게 읽나요</h2>
+      <p>질문은 가까운 기록을 찾으려고 서버로 보냅니다. 검색칸에 여러 줄이나 목록, 60자가 넘는 글을 붙여넣으면 전송을 막고 이 탭에만 보관합니다. 질문을 고르면 답 칸에 옮기고 보관한 글은 지웁니다. 짧은 한 줄은 질문으로 처리될 수 있으니 답은 꼭 답 칸에 넣어 주세요.</p>
+      <p>
+        붙여넣은 글은 브라우저 안에서만 읽고, 서버나 주소에 남기지 않습니다. 띄어쓰기, 영문 대소문자, 전각 문자를 무시하고 기록에 있는 이름을 찾습니다.
+        두 글자 이하 이름은 낱말 경계에서만 찾습니다. 이름을 못 찾았다고 그 브랜드가 추천되지 않는다는 뜻은 아닙니다. 별칭이나 다른 표기는 놓칠 수 있으니, 비교표에서 직접 골라 주세요.
+      </p>
+    </section>
+
+    <section>
+      <h2>출처 종류</h2>
+      <p>
+        “답 n건 중 m건”은 그 AI의 이번 주 답 가운데 그 종류의 사이트를 한 번 이상 인용한 답의 수입니다. 한 답이 여러 종류를 인용할 수 있어 종류별 합이 100%를 넘을 수 있습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>한계</h2>
+      <ul>
+        <li>여러 AI가 함께 말한다는 것은 자주 추천된다는 사실이지 품질, 안전, 판매 순위를 보증하지 않습니다.</li>
+        <li>AI 추천 순위는 그 주에 측정된 결과입니다. 순위를 말할 때는 카테고리와 에디션 날짜를 함께 봅니다.</li>
+        <li>건강, 돈, 법과 관련된 결정의 근거로 쓰지 마세요.</li>
+        <li>GenRank.com은 맞장구나 특정 브랜드를 보증하지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>만든 방법</h2>
+      <p>
+        Claude Opus로 코드 일부를 작성하고 Claude Sonnet으로 화면 디자인을 다듬었습니다.
+        <a href={repo} rel="noopener">소스 코드</a>
+      </p>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .about {
+    padding-top: 28px;
+  }
+  .about h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .about section {
+    margin-top: 28px;
+  }
+  .about h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+  }
+  .about p,
+  .about li {
+    color: var(--ink-2);
+  }
+  .about strong {
+    color: var(--ink);
+  }
+  .about ul {
+    padding-left: 20px;
+  }
+</style>

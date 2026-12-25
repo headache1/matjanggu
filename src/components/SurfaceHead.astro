@@ -1,0 +1,9 @@
+---
+import type { DisplaySurface } from '../lib/view/surfaceNames';
+interface Props { surfaces: DisplaySurface[] }
+---
+{Astro.props.surfaces.map((s) => (
+  <th scope="col" role="columnheader" class="ai" aria-label={s.name} title={s.modelName ? `${s.name} · ${s.modelName}` : s.name}>
+    <span class="long">{s.name}</span><span class="short">{s.shortName}</span>
+  </th>
+))}

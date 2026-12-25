@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import QuestionReport from '../../components/QuestionReport.astro';
+import { loadSnapshot } from '../../lib/data/snapshot';
+import { storedView } from '../../lib/view/context';
+
+export function getStaticPaths() {
+  return [...loadSnapshot().questions.keys()].map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const { manifest } = loadSnapshot();
+const view = storedView(slug!)!;
+const s = view.spread;
+const description = `“${view.record.question.text}” — AI ${view.surfaces.length}곳이 말한 이름 ${s.brands}개 중 ${s.together}개는 함께 말했고 ${s.solo}개는 한 곳만 말했습니다. 받은 답을 붙여넣어 맞춰 보세요.`;
+---
+
+<Layout title={view.record.question.text} description={description} weekStart={view.record.weekStart}>
+  <QuestionReport view={view} example={manifest.source === 'fixtures'} methodologyVersion={manifest.methodologyVersion} />
+</Layout>

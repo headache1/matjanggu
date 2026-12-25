@@ -1,0 +1,11 @@
+---
+import type { AgreementTag } from '../lib/domain/types';
+import { TAG_LABEL } from '../lib/view/labels';
+
+interface Props {
+  tag: AgreementTag;
+}
+const { tag } = Astro.props;
+---
+
+<span class:list={['tag', `tag-${tag}`]}>{TAG_LABEL[tag]}</span>

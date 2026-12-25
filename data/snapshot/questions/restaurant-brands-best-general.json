@@ -1,0 +1,5542 @@
+{
+ "question": {
+  "slug": "restaurant-brands-best-general",
+  "text": "치킨 프랜차이즈 순위 알려줘",
+  "intent": "best",
+  "regionId": null,
+  "categoryKeys": [
+   "services-restaurant-brands"
+  ],
+  "status": "active",
+  "replacedBy": null
+ },
+ "weekStart": "2026-12-20",
+ "methodologyVersion": "7.2",
+ "window": {
+  "fromWeek": "2026-11-29",
+  "toWeek": "2026-12-20"
+ },
+ "surfaces": [
+  {
+   "modelId": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "weight": 0.25
+  },
+  {
+   "modelId": "serpapi/naver-ai-overview",
+   "name": "Naver AI Briefing",
+   "weight": 0.23
+  },
+  {
+   "modelId": "anthropic/claude-haiku-5.5",
+   "name": "Claude Haiku 5.5",
+   "weight": 0.19
+  },
+  {
+   "modelId": "google/gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite",
+   "weight": 0.16
+  },
+  {
+   "modelId": "serpapi/google-ai-overview",
+   "name": "Google AI Overviews",
+   "weight": 0.09
+  },
+  {
+   "modelId": "serpapi/naver-ai-mode",
+   "name": "Naver AI Tab",
+   "weight": 0.08
+  }
+ ],
+ "entities": [
+  {
+   "id": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "slug": "가마치통닭",
+   "name": "가마치통닭"
+  },
+  {
+   "id": "19437e4c-5cc3-4b6c-b24d-43be14340495",
+   "slug": "자담치킨",
+   "name": "자담치킨"
+  },
+  {
+   "id": "1e9b3e22-1247-4db2-8886-bad2af43afb3",
+   "slug": "다사랑",
+   "name": "다사랑"
+  },
+  {
+   "id": "246b178b-9833-47b1-96ca-60ce0df8aa0e",
+   "slug": "맘스터치",
+   "name": "맘스터치"
+  },
+  {
+   "id": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "slug": "60계치킨",
+   "name": "60계치킨"
+  },
+  {
+   "id": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "slug": "노랑통닭",
+   "name": "노랑통닭"
+  },
+  {
+   "id": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "slug": "bhc",
+   "name": "bhc"
+  },
+  {
+   "id": "5acb022b-12bb-490a-b411-ed2393c908b7",
+   "slug": "청년치킨",
+   "name": "청년치킨"
+  },
+  {
+   "id": "5c087817-5315-4954-a278-dd3e199bb560",
+   "slug": "지코바양념치킨",
+   "name": "지코바양념치킨"
+  },
+  {
+   "id": "7a6623ef-11fb-49a5-a622-d4b33df4cbcf",
+   "slug": "후라이드-참-잘하는집",
+   "name": "후라이드 참 잘하는집"
+  },
+  {
+   "id": "800a2172-5b58-4199-b57d-4c156f888bf6",
+   "slug": "깐부치킨",
+   "name": "깐부치킨"
+  },
+  {
+   "id": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "slug": "네네치킨",
+   "name": "네네치킨"
+  },
+  {
+   "id": "93513645-bf79-4fb2-b03d-076288501e22",
+   "slug": "푸라닭",
+   "name": "푸라닭"
+  },
+  {
+   "id": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "slug": "교촌치킨",
+   "name": "교촌치킨"
+  },
+  {
+   "id": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "slug": "bbq",
+   "name": "BBQ"
+  },
+  {
+   "id": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "slug": "굽네치킨",
+   "name": "굽네치킨"
+  },
+  {
+   "id": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "slug": "처갓집양념치킨",
+   "name": "처갓집양념치킨"
+  },
+  {
+   "id": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "slug": "페리카나",
+   "name": "페리카나"
+  },
+  {
+   "id": "e5262362-609f-4e33-a86b-48d728044349",
+   "slug": "bbq-제너시스bbq",
+   "name": "BBQ (제너시스BBQ)"
+  },
+  {
+   "id": "47c39940-bf1a-4137-b8ad-4914dc55bb95",
+   "slug": "호식이두마리치킨",
+   "name": "호식이두마리치킨"
+  },
+  {
+   "id": "8ad84d1d-6601-426c-9c91-bdb5a1736ae4",
+   "slug": "교촌에프앤비",
+   "name": "교촌에프앤비"
+  },
+  {
+   "id": "b4e85491-dc12-4f77-9455-957d5f245c32",
+   "slug": "또래오래",
+   "name": "또래오래"
+  }
+ ],
+ "cells": [
+  {
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 8,
+   "cited": null
+  },
+  {
+   "entityId": "19437e4c-5cc3-4b6c-b24d-43be14340495",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 6.33,
+   "cited": null
+  },
+  {
+   "entityId": "1e9b3e22-1247-4db2-8886-bad2af43afb3",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "246b178b-9833-47b1-96ca-60ce0df8aa0e",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 5,
+   "cited": null
+  },
+  {
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 4,
+   "cited": null
+  },
+  {
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 7.67,
+   "cited": null
+  },
+  {
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 2,
+   "cited": null
+  },
+  {
+   "entityId": "47c39940-bf1a-4137-b8ad-4914dc55bb95",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5acb022b-12bb-490a-b411-ed2393c908b7",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5c087817-5315-4954-a278-dd3e199bb560",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 10,
+   "cited": null
+  },
+  {
+   "entityId": "7a6623ef-11fb-49a5-a622-d4b33df4cbcf",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "800a2172-5b58-4199-b57d-4c156f888bf6",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 8,
+   "cited": null
+  },
+  {
+   "entityId": "8ad84d1d-6601-426c-9c91-bdb5a1736ae4",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 6.5,
+   "cited": null
+  },
+  {
+   "entityId": "93513645-bf79-4fb2-b03d-076288501e22",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 5.5,
+   "cited": null
+  },
+  {
+   "entityId": "b4e85491-dc12-4f77-9455-957d5f245c32",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 3,
+   "cited": null
+  },
+  {
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1,
+   "cited": null
+  },
+  {
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 5,
+   "cited": null
+  },
+  {
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 4,
+   "cited": null
+  },
+  {
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 6.5,
+   "cited": null
+  },
+  {
+   "entityId": "e5262362-609f-4e33-a86b-48d728044349",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 7.5,
+   "cited": null
+  },
+  {
+   "entityId": "19437e4c-5cc3-4b6c-b24d-43be14340495",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 9,
+   "cited": null
+  },
+  {
+   "entityId": "1e9b3e22-1247-4db2-8886-bad2af43afb3",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 4,
+   "cited": null
+  },
+  {
+   "entityId": "246b178b-9833-47b1-96ca-60ce0df8aa0e",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 5.67,
+   "cited": null
+  },
+  {
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 8.25,
+   "cited": null
+  },
+  {
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 6.5,
+   "cited": null
+  },
+  {
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1.75,
+   "cited": null
+  },
+  {
+   "entityId": "47c39940-bf1a-4137-b8ad-4914dc55bb95",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 12,
+   "cited": null
+  },
+  {
+   "entityId": "5acb022b-12bb-490a-b411-ed2393c908b7",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 2,
+   "cited": null
+  },
+  {
+   "entityId": "5c087817-5315-4954-a278-dd3e199bb560",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 11,
+   "cited": null
+  },
+  {
+   "entityId": "7a6623ef-11fb-49a5-a622-d4b33df4cbcf",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 10,
+   "cited": null
+  },
+  {
+   "entityId": "800a2172-5b58-4199-b57d-4c156f888bf6",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "8ad84d1d-6601-426c-9c91-bdb5a1736ae4",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 8.5,
+   "cited": null
+  },
+  {
+   "entityId": "93513645-bf79-4fb2-b03d-076288501e22",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 10,
+   "cited": null
+  },
+  {
+   "entityId": "b4e85491-dc12-4f77-9455-957d5f245c32",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 3,
+   "cited": null
+  },
+  {
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 2,
+   "cited": null
+  },
+  {
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 5,
+   "cited": null
+  },
+  {
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 4,
+   "cited": null
+  },
+  {
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 6.33,
+   "cited": null
+  },
+  {
+   "entityId": "e5262362-609f-4e33-a86b-48d728044349",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 1,
+   "cited": null
+  },
+  {
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 8.25,
+   "cited": null
+  },
+  {
+   "entityId": "19437e4c-5cc3-4b6c-b24d-43be14340495",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 10,
+   "cited": null
+  },
+  {
+   "entityId": "1e9b3e22-1247-4db2-8886-bad2af43afb3",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "246b178b-9833-47b1-96ca-60ce0df8aa0e",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 8.25,
+   "cited": null
+  },
+  {
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 2,
+   "cited": null
+  },
+  {
+   "entityId": "47c39940-bf1a-4137-b8ad-4914dc55bb95",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5acb022b-12bb-490a-b411-ed2393c908b7",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5c087817-5315-4954-a278-dd3e199bb560",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 10,
+   "cited": null
+  },
+  {
+   "entityId": "7a6623ef-11fb-49a5-a622-d4b33df4cbcf",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "800a2172-5b58-4199-b57d-4c156f888bf6",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "8ad84d1d-6601-426c-9c91-bdb5a1736ae4",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 7.5,
+   "cited": null
+  },
+  {
+   "entityId": "93513645-bf79-4fb2-b03d-076288501e22",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "b4e85491-dc12-4f77-9455-957d5f245c32",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 3,
+   "cited": null
+  },
+  {
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1,
+   "cited": null
+  },
+  {
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 4.75,
+   "cited": null
+  },
+  {
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 4.25,
+   "cited": null
+  },
+  {
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 6,
+   "cited": null
+  },
+  {
+   "entityId": "e5262362-609f-4e33-a86b-48d728044349",
+   "modelId": "openai/gpt-6-luna",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "19437e4c-5cc3-4b6c-b24d-43be14340495",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "1e9b3e22-1247-4db2-8886-bad2af43afb3",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "246b178b-9833-47b1-96ca-60ce0df8aa0e",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "47c39940-bf1a-4137-b8ad-4914dc55bb95",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5acb022b-12bb-490a-b411-ed2393c908b7",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5c087817-5315-4954-a278-dd3e199bb560",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "7a6623ef-11fb-49a5-a622-d4b33df4cbcf",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "800a2172-5b58-4199-b57d-4c156f888bf6",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "8ad84d1d-6601-426c-9c91-bdb5a1736ae4",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "93513645-bf79-4fb2-b03d-076288501e22",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "b4e85491-dc12-4f77-9455-957d5f245c32",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "e5262362-609f-4e33-a86b-48d728044349",
+   "modelId": "serpapi/bing-copilot",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "19437e4c-5cc3-4b6c-b24d-43be14340495",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "1e9b3e22-1247-4db2-8886-bad2af43afb3",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "246b178b-9833-47b1-96ca-60ce0df8aa0e",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "47c39940-bf1a-4137-b8ad-4914dc55bb95",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5acb022b-12bb-490a-b411-ed2393c908b7",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5c087817-5315-4954-a278-dd3e199bb560",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "7a6623ef-11fb-49a5-a622-d4b33df4cbcf",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "800a2172-5b58-4199-b57d-4c156f888bf6",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "8ad84d1d-6601-426c-9c91-bdb5a1736ae4",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "93513645-bf79-4fb2-b03d-076288501e22",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "b4e85491-dc12-4f77-9455-957d5f245c32",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "e5262362-609f-4e33-a86b-48d728044349",
+   "modelId": "serpapi/google-ai-mode",
+   "trials": 1,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 8,
+   "cited": null
+  },
+  {
+   "entityId": "19437e4c-5cc3-4b6c-b24d-43be14340495",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "1e9b3e22-1247-4db2-8886-bad2af43afb3",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "246b178b-9833-47b1-96ca-60ce0df8aa0e",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 5,
+   "cited": null
+  },
+  {
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 6.67,
+   "cited": null
+  },
+  {
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 7,
+   "cited": null
+  },
+  {
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 2,
+   "cited": null
+  },
+  {
+   "entityId": "47c39940-bf1a-4137-b8ad-4914dc55bb95",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5acb022b-12bb-490a-b411-ed2393c908b7",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5c087817-5315-4954-a278-dd3e199bb560",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "7a6623ef-11fb-49a5-a622-d4b33df4cbcf",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "800a2172-5b58-4199-b57d-4c156f888bf6",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 7.33,
+   "cited": null
+  },
+  {
+   "entityId": "8ad84d1d-6601-426c-9c91-bdb5a1736ae4",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "93513645-bf79-4fb2-b03d-076288501e22",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 6.5,
+   "cited": null
+  },
+  {
+   "entityId": "b4e85491-dc12-4f77-9455-957d5f245c32",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 3,
+   "cited": null
+  },
+  {
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1,
+   "cited": null
+  },
+  {
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 5,
+   "cited": null
+  },
+  {
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 4,
+   "cited": null
+  },
+  {
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 6,
+   "cited": null
+  },
+  {
+   "entityId": "e5262362-609f-4e33-a86b-48d728044349",
+   "modelId": "serpapi/google-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "19437e4c-5cc3-4b6c-b24d-43be14340495",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 6,
+   "cited": null
+  },
+  {
+   "entityId": "1e9b3e22-1247-4db2-8886-bad2af43afb3",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 3,
+   "cited": null
+  },
+  {
+   "entityId": "246b178b-9833-47b1-96ca-60ce0df8aa0e",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 7,
+   "cited": null
+  },
+  {
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 5,
+   "cited": null
+  },
+  {
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1.75,
+   "cited": null
+  },
+  {
+   "entityId": "47c39940-bf1a-4137-b8ad-4914dc55bb95",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5acb022b-12bb-490a-b411-ed2393c908b7",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5c087817-5315-4954-a278-dd3e199bb560",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 11,
+   "cited": null
+  },
+  {
+   "entityId": "7a6623ef-11fb-49a5-a622-d4b33df4cbcf",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "800a2172-5b58-4199-b57d-4c156f888bf6",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "8ad84d1d-6601-426c-9c91-bdb5a1736ae4",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 12,
+   "cited": null
+  },
+  {
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 9,
+   "cited": null
+  },
+  {
+   "entityId": "93513645-bf79-4fb2-b03d-076288501e22",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 8,
+   "cited": null
+  },
+  {
+   "entityId": "b4e85491-dc12-4f77-9455-957d5f245c32",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 1,
+   "cited": null
+  },
+  {
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 3,
+   "cited": null
+  },
+  {
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1.25,
+   "cited": null
+  },
+  {
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 4.5,
+   "cited": null
+  },
+  {
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 7,
+   "cited": null
+  },
+  {
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "e5262362-609f-4e33-a86b-48d728044349",
+   "modelId": "serpapi/naver-ai-mode",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 13,
+   "cited": null
+  },
+  {
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "19437e4c-5cc3-4b6c-b24d-43be14340495",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "1e9b3e22-1247-4db2-8886-bad2af43afb3",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "246b178b-9833-47b1-96ca-60ce0df8aa0e",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 1,
+   "cited": null
+  },
+  {
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1.5,
+   "cited": null
+  },
+  {
+   "entityId": "47c39940-bf1a-4137-b8ad-4914dc55bb95",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5acb022b-12bb-490a-b411-ed2393c908b7",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "5c087817-5315-4954-a278-dd3e199bb560",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "7a6623ef-11fb-49a5-a622-d4b33df4cbcf",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "800a2172-5b58-4199-b57d-4c156f888bf6",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "8ad84d1d-6601-426c-9c91-bdb5a1736ae4",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "93513645-bf79-4fb2-b03d-076288501e22",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "b4e85491-dc12-4f77-9455-957d5f245c32",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 2.5,
+   "cited": null
+  },
+  {
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1,
+   "cited": null
+  },
+  {
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 3,
+   "cited": null
+  },
+  {
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "e5262362-609f-4e33-a86b-48d728044349",
+   "modelId": "serpapi/naver-ai-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  }
+ ],
+ "answersThisWeek": [
+  {
+   "modelId": "anthropic/claude-haiku-5.5",
+   "status": "ok",
+   "entities": [
+    {
+     "id": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+     "name": "BBQ",
+     "rank": 1
+    },
+    {
+     "id": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+     "name": "bhc",
+     "rank": 2
+    },
+    {
+     "id": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+     "name": "교촌치킨",
+     "rank": 3
+    },
+    {
+     "id": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+     "name": "60계치킨",
+     "rank": 4
+    },
+    {
+     "id": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+     "name": "처갓집양념치킨",
+     "rank": 4
+    },
+    {
+     "id": "246b178b-9833-47b1-96ca-60ce0df8aa0e",
+     "name": "맘스터치",
+     "rank": 5
+    },
+    {
+     "id": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+     "name": "굽네치킨",
+     "rank": 5
+    },
+    {
+     "id": "19437e4c-5cc3-4b6c-b24d-43be14340495",
+     "name": "자담치킨",
+     "rank": 6
+    },
+    {
+     "id": "3054322e-8a10-44dc-8fc1-47c33953203b",
+     "name": "노랑통닭",
+     "rank": 7
+    },
+    {
+     "id": "800a2172-5b58-4199-b57d-4c156f888bf6",
+     "name": "깐부치킨",
+     "rank": 8
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://news.nate.com/view/20251228n03283",
+     "domain": "news.nate.com",
+     "title": "치킨 프랜차이즈 가맹점 3만개 돌파…전년보다 5.3% ↑ : 네이트 뉴스",
+     "type": "portal"
+    },
+    {
+     "url": "https://fchamall.com/franchise/%EC%B9%98%ED%82%A8",
+     "domain": "fchamall.com",
+     "title": "2026 치킨 프랜차이즈 순위 TOP 10 — BBQ·BHC 가맹점 수·매출 비교 · 프차몰",
+     "type": "other"
+    },
+    {
+     "url": "https://www.etoday.co.kr/news/view/2540156",
+     "domain": "etoday.co.kr",
+     "title": "치킨 프랜차이즈 가맹점 3만 개 시대…내수 포화에 점당 매출 정체 - 이투데이",
+     "type": "media"
+    },
+    {
+     "url": "https://www.energy-news.co.kr/news/articleView.html?idxno=229642",
+     "domain": "energy-news.co.kr",
+     "title": "치킨 전문점 2026년 11월 브랜드평판... BHC, 교촌치킨, 굽네치킨 順 < 산업·일반 < 뉴스 < 기사본문 - 에너지신문",
+     "type": "other"
+    },
+    {
+     "url": "https://news.nate.com/view/20250506n03744",
+     "domain": "news.nate.com",
+     "title": "가맹점주 매출 최대 치킨 프랜차이즈는 어디? : 네이트 뉴스",
+     "type": "portal"
+    }
+   ]
+  },
+  {
+   "modelId": "google/gemini-3.5-flash-lite",
+   "status": "ok",
+   "entities": [
+    {
+     "id": "e5262362-609f-4e33-a86b-48d728044349",
+     "name": "BBQ (제너시스BBQ)",
+     "rank": 1
+    },
+    {
+     "id": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+     "name": "60계치킨",
+     "rank": 2
+    },
+    {
+     "id": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+     "name": "bhc",
+     "rank": 2
+    },
+    {
+     "id": "5acb022b-12bb-490a-b411-ed2393c908b7",
+     "name": "청년치킨",
+     "rank": 2
+    },
+    {
+     "id": "246b178b-9833-47b1-96ca-60ce0df8aa0e",
+     "name": "맘스터치",
+     "rank": 3
+    },
+    {
+     "id": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+     "name": "교촌치킨",
+     "rank": 3
+    },
+    {
+     "id": "1e9b3e22-1247-4db2-8886-bad2af43afb3",
+     "name": "다사랑",
+     "rank": 4
+    },
+    {
+     "id": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+     "name": "처갓집양념치킨",
+     "rank": 4
+    },
+    {
+     "id": "7a6623ef-11fb-49a5-a622-d4b33df4cbcf",
+     "name": "후라이드 참 잘하는집",
+     "rank": 5
+    },
+    {
+     "id": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+     "name": "굽네치킨",
+     "rank": 5
+    },
+    {
+     "id": "3054322e-8a10-44dc-8fc1-47c33953203b",
+     "name": "노랑통닭",
+     "rank": 6
+    },
+    {
+     "id": "93513645-bf79-4fb2-b03d-076288501e22",
+     "name": "푸라닭",
+     "rank": 6
+    },
+    {
+     "id": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+     "name": "가마치통닭",
+     "rank": 7
+    },
+    {
+     "id": "92a75812-70e8-44e4-982b-f501a50105ff",
+     "name": "네네치킨",
+     "rank": 8
+    },
+    {
+     "id": "19437e4c-5cc3-4b6c-b24d-43be14340495",
+     "name": "자담치킨",
+     "rank": 9
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://jeongyukheon.com/data/franchise/",
+     "domain": "jeongyukheon.com",
+     "title": "jeongyukheon.com",
+     "type": "other"
+    },
+    {
+     "url": "https://www.energy-news.co.kr/news/articleView.html?idxno=227365",
+     "domain": "energy-news.co.kr",
+     "title": "energy-news.co.kr",
+     "type": "other"
+    },
+    {
+     "url": "https://fchamall.com/franchise/%EC%B9%98%ED%82%A8",
+     "domain": "fchamall.com",
+     "title": "fchamall.com",
+     "type": "other"
+    },
+    {
+     "url": "https://www.ceomagazine.co.kr/ko-kr/articles/33853",
+     "domain": "ceomagazine.co.kr",
+     "title": "ceomagazine.co.kr",
+     "type": "other"
+    }
+   ]
+  },
+  {
+   "modelId": "openai/gpt-6-luna",
+   "status": "ok",
+   "entities": [
+    {
+     "id": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+     "name": "BBQ",
+     "rank": 1
+    },
+    {
+     "id": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+     "name": "bhc",
+     "rank": 2
+    },
+    {
+     "id": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+     "name": "교촌치킨",
+     "rank": 3
+    },
+    {
+     "id": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+     "name": "처갓집양념치킨",
+     "rank": 4
+    },
+    {
+     "id": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+     "name": "굽네치킨",
+     "rank": 5
+    },
+    {
+     "id": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+     "name": "페리카나",
+     "rank": 6
+    },
+    {
+     "id": "92a75812-70e8-44e4-982b-f501a50105ff",
+     "name": "네네치킨",
+     "rank": 7
+    },
+    {
+     "id": "3054322e-8a10-44dc-8fc1-47c33953203b",
+     "name": "노랑통닭",
+     "rank": 8
+    },
+    {
+     "id": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+     "name": "가마치통닭",
+     "rank": 9
+    },
+    {
+     "id": "5c087817-5315-4954-a278-dd3e199bb560",
+     "name": "지코바양념치킨",
+     "rank": 10
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://jumpo.shop/franchise-ranking/chicken/",
+     "domain": "jumpo.shop",
+     "title": "2026년 치킨 프랜차이즈 순위 · 치킨 브랜드 순위·치킨 순위 비교 | 공정위 공시 데이터 기준",
+     "type": "other"
+    }
+   ]
+  },
+  {
+   "modelId": "serpapi/google-ai-overview",
+   "status": "ok",
+   "entities": [
+    {
+     "id": "246b178b-9833-47b1-96ca-60ce0df8aa0e",
+     "name": "맘스터치",
+     "rank": 1
+    },
+    {
+     "id": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+     "name": "BBQ",
+     "rank": 1
+    },
+    {
+     "id": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+     "name": "bhc",
+     "rank": 2
+    },
+    {
+     "id": "93513645-bf79-4fb2-b03d-076288501e22",
+     "name": "푸라닭",
+     "rank": 2
+    },
+    {
+     "id": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+     "name": "60계치킨",
+     "rank": 3
+    },
+    {
+     "id": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+     "name": "교촌치킨",
+     "rank": 3
+    },
+    {
+     "id": "800a2172-5b58-4199-b57d-4c156f888bf6",
+     "name": "깐부치킨",
+     "rank": 4
+    },
+    {
+     "id": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+     "name": "처갓집양념치킨",
+     "rank": 4
+    },
+    {
+     "id": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+     "name": "굽네치킨",
+     "rank": 5
+    },
+    {
+     "id": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+     "name": "페리카나",
+     "rank": 6
+    },
+    {
+     "id": "3054322e-8a10-44dc-8fc1-47c33953203b",
+     "name": "노랑통닭",
+     "rank": 7
+    },
+    {
+     "id": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+     "name": "가마치통닭",
+     "rank": 8
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://www.instagram.com/p/C5sKJN8r4rU/",
+     "domain": "instagram.com",
+     "title": "eyesmag 아이즈매거진 | 치킨 프랜차이즈 매출 순위는? 1위 타이틀은 bhc ...",
+     "type": "social"
+    },
+    {
+     "url": "https://www.trendmonitor.co.kr/tmweb/trend/etcTrend/detail.do?bIdx=44&code=DDB&trendType=ranking",
+     "domain": "trendmonitor.co.kr",
+     "title": "치킨플레이션 속 승자는 누구? 2026년 2분기 치킨 브랜드 인기 순위",
+     "type": "other"
+    },
+    {
+     "url": "https://hi-franchise.com/bbs/board.php?bo_table=franchise&sfl=wr_6&stx=%EC%B9%98%ED%82%A8",
+     "domain": "hi-franchise.com",
+     "title": "Franchise TOP 300 1 페이지 | Hi - 하이프랜차이즈",
+     "type": "other"
+    },
+    {
+     "url": "https://fchamall.com/franchise/%EC%B9%98%ED%82%A8",
+     "domain": "fchamall.com",
+     "title": "2026 치킨 프랜차이즈 순위 TOP 10 — BBQ·BHC 가맹점 수·매출 비교",
+     "type": "other"
+    },
+    {
+     "url": "https://m.blog.naver.com/top_ranking/221371450193",
+     "domain": "m.blog.naver.com",
+     "title": "[치킨업계] 치킨프랜차이즈 순위 (교촌,BHC,비비큐) - 네이버 블로그",
+     "type": "portal"
+    },
+    {
+     "url": "https://m.blog.naver.com/PostView.naver?blogId=travel_kcm&categoryNo=11&logNo=222220552238&noTrackingCode=true&proxyReferer=",
+     "domain": "m.blog.naver.com",
+     "title": "치킨 브랜드 순위 TOP10 (치킨프랜차이즈 매장 수) - 네이버 블로그 - NAVER",
+     "type": "portal"
+    },
+    {
+     "url": "http://www.nanews.co.kr/news/articleView.html?idxno=52313",
+     "domain": "nanews.co.kr",
+     "title": "BBQ, 치킨 브랜드 부문 1위 등극 - 시사브리핑",
+     "type": "other"
+    },
+    {
+     "url": "https://m.kin.naver.com/qna/dirs/40702/docs/471525785",
+     "domain": "m.kin.naver.com",
+     "title": "대한민국 치킨 프랜차이즈 순위 - 네이버 지식iN",
+     "type": "community"
+    },
+    {
+     "url": "https://blog.naver.com/violetjjung/224249812596",
+     "domain": "blog.naver.com",
+     "title": "치킨 뭐 시키지?\" 2026년 배달의민족 치킨 인기 순위 TOP 10 : 네이버 블로그",
+     "type": "portal"
+    }
+   ]
+  },
+  {
+   "modelId": "serpapi/naver-ai-mode",
+   "status": "ok",
+   "entities": [
+    {
+     "id": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+     "name": "bhc",
+     "rank": 1
+    },
+    {
+     "id": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+     "name": "BBQ",
+     "rank": 2
+    },
+    {
+     "id": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+     "name": "교촌치킨",
+     "rank": 3
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://blog.naver.com/richhami_/224510239308",
+     "domain": "blog.naver.com",
+     "title": "다 자기가 1등이라던데? 치킨 브랜드 순위의 진실",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/startup_labs/224515920878",
+     "domain": "blog.naver.com",
+     "title": "치킨 브랜드 순위 TOP10 (2026), 매장 수·폐점률·평균 매출 비교",
+     "type": "portal"
+    }
+   ]
+  },
+  {
+   "modelId": "serpapi/naver-ai-overview",
+   "status": "ok",
+   "entities": [
+    {
+     "id": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+     "name": "60계치킨",
+     "rank": 1
+    },
+    {
+     "id": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+     "name": "BBQ",
+     "rank": 1
+    },
+    {
+     "id": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+     "name": "bhc",
+     "rank": 2
+    },
+    {
+     "id": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+     "name": "교촌치킨",
+     "rank": 3
+    },
+    {
+     "id": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+     "name": "굽네치킨",
+     "rank": 3
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://www.genrank.com/ko-kr/e/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8",
+     "domain": "genrank.com",
+     "title": "교촌치킨: GenRank.com 순위 | GenRank.com",
+     "type": "other"
+    },
+    {
+     "url": "https://blog.naver.com/dayby_jnam/224493934552",
+     "domain": "blog.naver.com",
+     "title": "2026 치킨 프랜차이즈 순위 TOP 20, 매장 수 1위와 점포당 매출 1위는?",
+     "type": "portal"
+    },
+    {
+     "url": "https://blog.naver.com/mokapang1761/224360155649",
+     "domain": "blog.naver.com",
+     "title": "2025년 국내 치킨 프랜차이즈 매출 순위 TOP 10",
+     "type": "portal"
+    },
+    {
+     "url": "https://jumpo.shop/franchise-ranking/chicken/",
+     "domain": "jumpo.shop",
+     "title": "2026년 치킨 프랜차이즈 순위 · 치킨 브랜드 순위·치킨 순위 비교 | 공정위 공시 데이터 기준",
+     "type": "other"
+    },
+    {
+     "url": "https://rankify.site/chicken",
+     "domain": "rankify.site",
+     "title": "2024년 치킨 프랜차이즈 순위 TOP 15",
+     "type": "other"
+    },
+    {
+     "url": "https://fchamall.com/franchise/%EC%B9%98%ED%82%A8",
+     "domain": "fchamall.com",
+     "title": "2026 치킨 프랜차이즈 순위 TOP 10 — BBQ·BHC 가맹점 수·매출 비교 · 프차몰",
+     "type": "other"
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "google/gemini-3.6-flash",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/bing-copilot",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "175fb18e-870f-42f2-aef2-c0d34b9f8221",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "2afacffa-9383-4c06-b220-71bc4ff75b56",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "3054322e-8a10-44dc-8fc1-47c33953203b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "328cd6d7-e02e-47dc-a6a8-0d654c543545",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "92a75812-70e8-44e4-982b-f501a50105ff",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "b99f3323-1614-4e8d-8cae-cfcb7030f52d",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "bb49d24f-307a-4ec4-b2d3-c4ff6ee4211f",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "bcd712ad-b413-4f82-bab9-9a32bd34d86b",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "c36aecc3-2907-46d5-8c91-a35daa7f7542",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "anthropic/claude-haiku-5.5",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "google/gemini-3.5-flash-lite",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "openai/gpt-6-luna",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/google-ai-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-mode",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-20",
+   "entityId": "cb27d1d1-c850-4a28-b7e8-c0f81f475046",
+   "modelId": "serpapi/naver-ai-overview",
+   "mentioned": false
+  }
+ ]
+}

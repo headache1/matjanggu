@@ -1,0 +1,61 @@
+---
+import { kstStamp, weekLabel } from '../lib/domain/week';
+import { GENRANK_URL } from '../site';
+
+interface Props {
+  weekStart: string;
+  methodologyVersion?: string | null;
+  example: boolean;
+  stale?: string | null;
+  class?: string;
+}
+
+const { weekStart, methodologyVersion, example, stale, class: className } = Astro.props;
+---
+
+{
+  example ? (
+    <p class:list={['source-line', 'source-line-example', className]} role="note">
+      예시 데이터입니다. 실제 GenRank.com 수치가 아닙니다.
+    </p>
+  ) : (
+    <p class:list={['source-line', className]}>
+      <span>
+        출처: <a href={GENRANK_URL} rel="noopener">GenRank.com</a>
+      </span>
+      <span aria-hidden="true">·</span>
+      <span>측정 주 {weekLabel(weekStart)}</span>
+      {methodologyVersion && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>방법론 {methodologyVersion}</span>
+        </>
+      )}
+      {stale && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>{kstStamp(stale)}에 계산된 값</span>
+        </>
+      )}
+    </p>
+  )
+}
+
+<style>
+  .source-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .source-line a {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .source-line-example {
+    color: var(--solo);
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,35 @@
+{
+  "name": "matjanggu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI에게 받은 추천을 붙여넣으면 다른 AI도 그 이름을 말했는지 GenRank.com 기록으로 맞춰 봅니다.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.23"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "snapshot": "tsx scripts/snapshot/run.ts",
+    "snapshot:fixtures": "tsx scripts/snapshot/run.ts --fixtures",
+    "verify": "npm run check && npm test && npm run build"
+  },
+  "dependencies": {
+    "@astrojs/vercel": "^12.0.2",
+    "astro": "^7.5.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

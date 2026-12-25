@@ -1,0 +1,148 @@
+---
+export const prerender = false;
+
+import Layout from '../layouts/Layout.astro';
+import SearchForm from '../components/SearchForm.astro';
+import { loadSnapshot } from '../lib/data/snapshot';
+import { detectRegion, findQuestions, type QuestionCandidate } from '../lib/domain/findQuestion';
+import { findLiveQuestions } from '../lib/data/live';
+import { GenRankError } from '../lib/genrank/errors';
+import { secondsUntilNextRefresh } from '../lib/domain/week';
+import { looksLikeAnswer } from '../lib/domain/queryGuard';
+
+const queries = Astro.url.searchParams.getAll('q');
+const blocked = queries.length > 1 || queries.some(looksLikeAnswer);
+const query = blocked ? '' : (queries[0] ?? '').trim();
+const tooShort = query.length < 2;
+const { topics, regions, questions } = loadSnapshot();
+
+const stored = tooShort ? [] : findQuestions(query, topics, regions, 5);
+let live: QuestionCandidate[] = [];
+let liveError: string | null = null;
+// ask GenRank.com too when nothing stored is close, or when a place was named and no close stored question is about it
+const place = tooShort ? null : detectRegion(query, regions);
+const placeMissing = place !== null && !stored.some((c) => c.score >= 0.5 && c.regionId === place.id);
+if (!tooShort && (stored.length === 0 || stored[0]!.score < 0.5 || placeMissing)) {
+  try {
+    live = (await findLiveQuestions(query)).filter((c) => !stored.some((s) => s.slug === c.slug));
+  } catch (err) {
+    const code = err instanceof GenRankError ? err.code : 'UNKNOWN';
+    liveError =
+      code === 'NO_KEY'
+        ? '실시간 조회가 꺼져 있어 저장된 주제에서만 찾았어요.'
+        : code === 'QUOTA_EXCEEDED' || code === 'RESERVE_REACHED'
+          ? '오늘 실시간 조회를 다 써서 저장된 주제 안에서만 찾았어요.'
+          : 'GenRank.com 응답이 늦어 저장된 주제 안에서만 찾았어요.';
+  }
+}
+
+const candidates = [...live.filter((c) => c.regionId), ...stored, ...live.filter((c) => !c.regionId)];
+const close = (c: QuestionCandidate) => (place && c.regionId === place.id) || (c.near === undefined ? c.score >= 0.5 : c.near > 0);
+const results = candidates.filter(close);
+const others = candidates.filter((c) => !close(c));
+const hrefOf = (c: QuestionCandidate) => (questions.has(c.slug) ? `/q/${c.slug}` : `/live/${c.slug}`);
+const fallback = topics.categories.filter((c) => !c.sensitive).flatMap((c) => c.questions.slice(0, 1).map((q) => ({ ...q, category: c.nameKo }))).slice(0, 3);
+
+Astro.response.headers.set('Cache-Control', blocked ? 'no-store' : 'public, max-age=300');
+if (blocked) Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+if (!blocked && !liveError) Astro.response.headers.set('CDN-Cache-Control', `public, s-maxage=${secondsUntilNextRefresh(new Date())}`);
+---
+
+<Layout title={query ? `“${query}” 찾기` : '질문 찾기'} description="AI에게 한 질문과 가장 가까운, GenRank.com이 매주 측정하는 질문을 찾습니다.">
+  <div class="wrap find">
+    <SearchForm value={query} />
+
+    {blocked && <p class="notice">받은 답으로 보여 검색하지 않았어요. AI에게 한 질문만 짧게 적어 주세요.</p>}
+    {blocked && <script is:inline>history.replaceState(null, '', location.pathname);</script>}
+    {tooShort && !blocked && <p class="muted">두 글자 이상 적어 주세요.</p>}
+
+    {
+      !tooShort && (
+        <>
+          <h1 class="find-title">
+            {results.length > 0 ? `가까운 질문 ${results.length}개` : '가까운 질문을 찾지 못했어요'}
+          </h1>
+          <p class="muted small">
+            하나를 고르면 받은 답을 붙여넣을 수 있어요.
+          </p>
+          {liveError && <p class="notice small">{liveError}</p>}
+          {[results, others].map((items, index) => {
+            if (!items.length) return null;
+            const list = (
+              <ul class="candidates">
+                {items.map((c) => (
+                  <li>
+                    <a class="candidate card" href={hrefOf(c)}>
+                      <span class="small muted">
+                        {c.categoryName}{c.regionNameKo && ` · ${c.regionNameKo}`}
+                        {!questions.has(c.slug) && ' · 열 때 불러옴'}
+                      </span>
+                      <span class="candidate-text">{c.regionId && !questions.has(c.slug)
+                        ? `${c.regionNameKo} ${c.categoryName} 추천` : `“${c.text}”`}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            );
+            return index === 0 ? list : <details><summary>같은 분야의 다른 질문 {items.length}개</summary>{list}</details>;
+          })}
+          {results.length === 0 && (
+            <div>
+              <p class="small muted">이 주제들은 바로 볼 수 있어요.</p>
+              <ul class="candidates">
+                {fallback.map((f) => (
+                  <li>
+                    <a class="candidate card" href={`/q/${f.slug}`}>
+                      <span class="small muted">{f.category}</span>
+                      <span class="candidate-text">“{f.text}”</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </>
+      )
+    }
+  </div>
+</Layout>
+
+<style>
+  .find {
+    padding-top: 28px;
+    display: grid;
+    gap: 14px;
+  }
+  .find-title {
+    font-size: 22px;
+    margin-top: 12px;
+  }
+  .find p {
+    margin: 0;
+  }
+  .notice {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--split-soft);
+  }
+  .candidates {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .candidate {
+    display: grid;
+    gap: 2px;
+    padding: 14px 16px;
+    text-decoration: none;
+  }
+  .candidate:hover {
+    border-color: var(--ink-3);
+  }
+  .candidate-text {
+    font-weight: 700;
+    font-size: 17px;
+  }
+</style>

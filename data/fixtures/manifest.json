@@ -1,0 +1,85 @@
+{
+ "source": "fixtures",
+ "weekStart": "2026-12-13",
+ "regionalWeekStart": "2026-12-13",
+ "methodologyVersion": "7.1",
+ "generatedAt": "2026-12-14T00:00:00.000Z",
+ "surfaces": [
+  {
+   "modelId": "example/chatgpt",
+   "name": "ChatGPT",
+   "weight": 0.24
+  },
+  {
+   "modelId": "example/naver-briefing",
+   "name": "네이버 AI 브리핑",
+   "weight": 0.21
+  },
+  {
+   "modelId": "example/claude",
+   "name": "Claude",
+   "weight": 0.18
+  },
+  {
+   "modelId": "example/gemini",
+   "name": "Gemini",
+   "weight": 0.15
+  },
+  {
+   "modelId": "example/google-overview",
+   "name": "구글 AI 개요",
+   "weight": 0.12
+  },
+  {
+   "modelId": "example/naver-tab",
+   "name": "네이버 AI탭",
+   "weight": 0.1
+  }
+ ],
+ "regionalSurfaces": [
+  {
+   "modelId": "example/chatgpt",
+   "name": "ChatGPT",
+   "weight": 0.24
+  },
+  {
+   "modelId": "example/naver-briefing",
+   "name": "네이버 AI 브리핑",
+   "weight": 0.21
+  },
+  {
+   "modelId": "example/claude",
+   "name": "Claude",
+   "weight": 0.18
+  },
+  {
+   "modelId": "example/gemini",
+   "name": "Gemini",
+   "weight": 0.15
+  },
+  {
+   "modelId": "example/google-overview",
+   "name": "구글 AI 개요",
+   "weight": 0.12
+  },
+  {
+   "modelId": "example/naver-tab",
+   "name": "네이버 AI탭",
+   "weight": 0.1
+  }
+ ],
+ "requests": 35,
+ "quotaCharged": 43,
+ "endpoints": [
+  "/runs",
+  "/models",
+  "/regions",
+  "/methodology",
+  "/categories",
+  "/categories/{key}/questions",
+  "/categories/{key}/citations",
+  "/categories/{key}/rankings",
+  "/questions/{key}",
+  "/questions/{key}/history"
+ ]
+}

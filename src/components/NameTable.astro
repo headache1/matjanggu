@@ -1,0 +1,152 @@
+---
+import type { QuestionView } from '../lib/view/questionView';
+import { togetherThreshold } from '../lib/domain/agreement';
+import { splitRange } from '../lib/domain/verdict';
+import { shortDate } from '../lib/domain/week';
+import { genrankEntityUrl } from '../site';
+import TagBadge from './TagBadge.astro';
+import SurfaceHead from './SurfaceHead.astro';
+import SurfaceCells from './SurfaceCells.astro';
+interface Props { view: QuestionView }
+const { view } = Astro.props;
+const { surfaces, brands, record, rankingWeek, categoryName } = view;
+const panel = surfaces.length;
+const answered = panel - view.emptyAnswers.length;
+const ranges = { together: `${togetherThreshold(panel)}곳 이상`, split: splitRange(panel), solo: '1곳', thin: '측정 AI 3곳 미만' };
+const groups = [...new Set(brands.map((b) => b.tag))];
+const retired = [['serpapi/bing-copilot', 'Copilot'], ['serpapi/google-ai-mode', '구글 AI 모드']]
+  .filter(([id]) => record.history?.some((p) => p.modelId === id) && !surfaces.some((s) => s.modelId === id))
+  .map(([, name]) => name);
+---
+<div id="comparison">
+  <p class="small muted">최근 4주에 한 번이라도 말한 AI가 많은 순입니다. GenRank.com 순위와 다를 수 있어요.</p>
+  <p class="legend small">칸의 숫자는 4번 물어 나온 횟수입니다. 횟수가 다르면 1/3처럼 표시합니다.</p>
+  <div class="keys">
+    <span><i class="dot dot-full"></i> 절반 이상</span><span><i class="dot dot-half"></i> 한 번 이상, 절반 미만</span>
+    <span><i class="dot dot-none"></i> 언급 없음</span><span><i class="dot dot-unmeasured"></i> 측정 안 됨</span>
+  </div>
+  <div class="tools" hidden>
+    <label for="filter">이름으로 찾기</label>
+    <input type="search" id="filter" autocomplete="off" spellcheck="false" placeholder="이름 일부를 입력하세요" />
+  </div>
+  <div class="views" role="group" aria-label="표에 표시할 이름" hidden>
+    <button type="button" data-view="mine"></button>
+    <button type="button" data-view="missing"></button>
+    <button type="button" data-view="all"></button>
+  </div>
+  <p class="small muted" id="missing-help" tabindex="-1" hidden>답에 있는데 표기가 다르면 그 이름을 체크해 주세요.</p>
+  <table class:list={["matrix names", { sparse: panel < 4 }]} role="table" style={`--n:${panel};--span:${12 / panel}`}>
+    <caption class="visually-hidden">AI별로 이름을 말한 횟수, 최근 4주</caption>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col" class="meta" id="pick-title">내 답</th>
+        <th role="columnheader" scope="col" class="meta left">이름</th>
+        <th role="columnheader" scope="col" class="meta">말한 AI</th>
+        <SurfaceHead surfaces={surfaces} />
+        <th role="columnheader" scope="col" class="meta">기록</th>
+      </tr>
+    </thead>
+    {groups.map((tag) => (
+      <tbody role="rowgroup" data-group={tag}>
+        <tr class="group" role="row" tabindex="-1">
+          <th role="rowheader" colspan={panel + 4}><TagBadge tag={tag} /> {ranges[tag]} · <span data-size>{brands.filter((b) => b.tag === tag).length}</span>개</th>
+        </tr>
+        {brands.filter((b) => b.tag === tag).map((b) => (
+          <>
+            <tr role="row" class="item" data-brand-id={b.id} data-tag={tag}>
+              <td role="cell" class="pick">
+                <input type="checkbox" data-toggle={b.id} aria-label={`${b.name} 내 답에 있음`} hidden />
+              </td>
+              <th scope="row" role="rowheader" class="left name"><span>{b.name}{b.isNew && <small class="new">이번 주 처음</small>}</span></th>
+              <td role="cell" class="said"><b>{b.saidBy}</b>/{panel}곳</td>
+              <SurfaceCells surfaces={surfaces} cells={b.cells} />
+              <td role="cell" class="expand">
+                <button type="button" aria-controls={`detail-${b.id}`} aria-expanded="false" aria-label={`${b.name} 자세히`} hidden>
+                  <span>자세히</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.7" fill="none" /></svg>
+                </button>
+              </td>
+            </tr>
+            <tr class="detail" role="row" id={`detail-${b.id}`}>
+              <td role="cell" colspan={panel + 4}>
+                <a href={genrankEntityUrl(b.slug)} rel="noopener">{b.name} · GenRank.com</a>
+                <p>최근 4주 {b.saidBy}곳 · 이번 주 {answered === 0 ? '답 없음' : answered === panel ? `${b.saidThisWeek}곳` : `답한 ${answered}곳 중 ${b.saidThisWeek}곳`} ({shortDate(record.weekStart)} 시작)</p>
+                <p>4주 동안 {b.totalTrials}번 물어 {b.totalMentions}번 나왔어요.</p>
+                {b.ranking && rankingWeek && <p>{categoryName} · {shortDate(rankingWeek.weekStart)} 에디션 AI 추천 순위 {b.ranking.rank}위
+                  {b.ranking.previousRank !== null ? ` (지난 에디션 ${b.ranking.previousRank}위)` : ' (지난 에디션 비교 없음)'}</p>}
+                {b.trail && (
+                  <div class="trail">
+                    <strong>주별로 말한 AI 수</strong> · 지금 비교하는 {panel}곳 기준
+                    <ol>
+                      {b.trail.map((w) => (
+                        <li>
+                          <span>{w.weekStart.split('-').slice(1).map(Number).join('/')}</span>
+                          <span class="bar" aria-hidden="true"><i style={`height:${w.panel ? 100 * (w.saidBy ?? 0) / w.panel : 0}%`} /></span>
+                          <b>{w.saidBy === null ? '기록 없음' : `${w.saidBy}/${w.panel}`}</b>
+                        </li>
+                      ))}
+                    </ol>
+                    {retired.length > 0 && <small>현재 측정하지 않는 {retired.join(' · ')} 기록은 뺐습니다.</small>}
+                  </div>
+                )}
+              </td>
+            </tr>
+          </>
+        ))}
+      </tbody>
+    ))}
+  </table>
+  <p id="no-rows" role="status" hidden>조건에 맞는 이름이 없어요. 다른 이름으로 찾아보세요.</p>
+  <button type="button" class="btn" id="more-names" hidden></button>
+  <p class="small muted" id="spelling">표기가 다르면 같은 제품도 따로 셀 수 있어요.</p>
+</div>
+
+<style>
+  p { margin: 4px 0; }
+  .legend { margin-top: 12px; }
+  .keys, .keys span, .tools, .views { display: flex; align-items: center; gap: 6px; }
+  .keys { flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--ink-2); margin-bottom: 16px; }
+  .tools { font-size: 14px; gap: 12px; }
+  .tools input { width: min(60%, 320px); min-width: 0; }
+  .views { position: sticky; top: 0; z-index: 3; background: var(--bg); padding-block: 4px; }
+  button { background: transparent; font: inherit; color: inherit; cursor: pointer; min-height: 44px; border: none; }
+  .views button { padding: 0 12px; font-size: 14px; font-weight: 700; border-bottom: 3px solid transparent; }
+  .views [aria-pressed="true"] { color: var(--accent); border-color: currentColor; }
+  button:hover { background: var(--surface-2); }
+  .views:not([hidden]) ~ table thead { top: 52px; }
+  #missing-help { scroll-margin-top: 52px; margin-block: 8px; }
+  .group th { text-align: left; font-size: 13px; padding: 8px; background: var(--surface-2); }
+  .group, .item, input, button { scroll-margin-top: 112px; }
+  .item[data-mine="true"] { background: var(--accent-soft); }
+  .name { font-size: 15px; padding: 6px 8px 6px 0; }
+  .new { display: inline-block; font-weight: 500; margin-left: 6px; color: var(--ink-2); }
+  .said { font-size: 14px; }
+  .said b { font-size: 17px; }
+  .pick input { width: 44px; height: 44px; margin: 0; display: block; cursor: pointer; appearance: none; position: relative; }
+  .pick input::before { content: ''; position: absolute; inset: 13px; border: 1.5px solid var(--ink-3); border-radius: 4px; background: var(--surface); }
+  .pick input:checked::before { background: var(--accent); border-color: var(--accent); }
+  .pick input:checked::after { content: ''; position: absolute; left: 19px; top: 16px; width: 6px; height: 10px; transform: rotate(45deg); border: solid var(--accent-ink); border-width: 0 2px 2px 0; }
+  @media (forced-colors: active) { .pick input { appearance: auto; } .pick input::before, .pick input::after { display: none; } }
+  .expand button { display: inline-flex; align-items: center; justify-content: center; font-size: 13px; width: 100%; min-width: 44px; padding: 0; }
+  .expand [aria-expanded="true"] svg { transform: rotate(180deg); }
+  .detail td { padding: 4px 16px 12px; text-align: left; font-size: 14px; background: var(--surface-2); }
+  .detail a { font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; scroll-margin-top: 112px; }
+  .trail { margin-top: 12px; }
+  .trail ol { display: grid; grid-template-columns: repeat(8,1fr); margin: 8px 0; padding: 0; max-width: 520px; gap: 6px; }
+  .trail li { font-size: 13px; display: grid; justify-items: center; }
+  .bar { height: 32px; width: 14px; display: flex; align-items: end; background: var(--line); }
+  .bar i { width: 100%; background: var(--ink-2); }
+  .trail small { font-size: 13px; }
+  #more-names { width: 100%; margin: 12px 0; background: var(--surface); border: 1px solid var(--line-strong); }
+  @media(max-width:719px) {
+    .pick { grid-column: 1; grid-row: 1; }
+    .name { grid-column: 2 / -3; grid-row: 1; }
+    .new { display: inline-block; font-weight: 500; margin-left: 6px; color: var(--ink-2); }
+  .said { grid-column: -3; grid-row: 1; }
+    .expand { grid-row: 1; grid-column: -2; }
+    .expand span { display: none; }
+    .name span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .trail ol { grid-template-columns: repeat(4,1fr); }
+    .views { gap: 0; }
+    .views button { flex: auto; padding: 0 4px; font-size: 13px; }
+  }
+</style>

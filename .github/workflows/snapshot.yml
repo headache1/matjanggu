@@ -1,0 +1,52 @@
+name: weekly snapshot
+
+# Monday, Tuesday and Wednesday at 07:17 KST (22:17 UTC the day before), off the hour
+# when many scheduled jobs start. The run stops after three requests when the stored weeks are the latest.
+on:
+  schedule:
+    - cron: '17 22 * * 0,1,2'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Collect even if the stored week is the latest
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Collect
+        run: npm run snapshot -- ${{ inputs.force && '--force' || '' }}
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+      - run: npm test
+      - name: Build with the new data
+        run: npm run build
+      - name: Commit
+        run: |
+          git config user.name "snapshot-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          week=$(node -p "require('./data/snapshot/manifest.json').weekStart")
+          git commit -m "data: GenRank.com snapshot, week of ${week}"
+          git pull --rebase
+          git push

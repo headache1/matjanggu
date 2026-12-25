@@ -1,0 +1,481 @@
+---
+import NameTable from './NameTable.astro';
+import SourceLine from './SourceLine.astro';
+import SurfaceHead from './SurfaceHead.astro';
+import { citationSummary, widgetPayload, type QuestionView } from '../lib/view/questionView';
+import { SOURCE_TYPE_LABEL, safeHref } from '../lib/domain/sources';
+import { shortDate } from '../lib/domain/week';
+import { togetherThreshold } from '../lib/domain/agreement';
+import { splitRange } from '../lib/domain/verdict';
+import { genrankCategoryUrl, genrankQuestionUrl } from '../site';
+
+interface Props {
+  view: QuestionView;
+  example: boolean;
+  methodologyVersion: string;
+  stale?: string | null;
+  live?: boolean;
+}
+
+const { view, example, methodologyVersion, stale = null, live = false } = Astro.props;
+const { record, surfaces, brands, spread } = view;
+const q = record.question;
+const regional = q.regionId !== null;
+const nameOf = (id: string) => surfaces.find((s) => s.modelId === id)?.name ?? id;
+const payload = JSON.stringify(widgetPayload(view)).replace(/</g, '\\u003c');
+const panel = brands[0]?.panel ?? surfaces.length;
+const leaf = q.categoryKeys[0];
+
+const TOP_PAGES = 4;
+const topPages = view.pages.slice(0, TOP_PAGES);
+const restPages = view.pages.slice(TOP_PAGES);
+
+const threshold = togetherThreshold(panel);
+const stats = [
+  ['together', '함께 말함', `${threshold}곳 이상`],
+  ['split', '엇갈림', splitRange(panel)],
+  ['solo', '한 곳만', '1곳'],
+  ['missing', '빠진 이름', `${threshold}곳 이상이 말했지만 답에서 못 찾음`],
+];
+---
+
+<article class="report">
+  <header class="report-head wrap">
+    <p class="eyebrow">
+      {view.categoryName && <span>{view.categoryName}</span>}
+      {regional && view.regionName && <span>· {view.regionName}</span>}
+      {live && <span class="live-chip">열 때 불러옴</span>}
+    </p>
+    <h1 class="question">“{q.text}”</h1>
+    <p class="muted report-meta">
+      {panel > 0 && `AI ${panel}곳에 매주 물은 기록 · `}최근 4주({shortDate(record.window.fromWeek)}~{shortDate(record.window.toWeek)} 시작 주)
+    </p>
+    <SourceLine weekStart={record.weekStart} methodologyVersion={record.methodologyVersion || methodologyVersion} example={example} stale={stale} />
+    {
+      q.status === 'retired' && (
+        <p class="notice">
+          이 질문은 측정을 마쳤습니다.
+          {q.replacedBy && <a href={`/live/${q.replacedBy}`}>이어서 측정하는 질문 보기</a>}
+        </p>
+      )
+    }
+    {view.sensitive && <p class="notice">건강·돈·법과 관련된 결정의 근거로 쓰지 마세요. AI가 자주 말한 이름일 뿐입니다.</p>}
+  </header>
+
+  <section class="wrap checker-wrap" aria-labelledby="checker-title" id="checker" data-mode="preview">
+    <noscript>답을 맞춰 보려면 자바스크립트를 켜 주세요. 아래에서 전체 기록을 볼 수 있어요.</noscript>
+    <div class="checker card">
+      <h2 id="checker-title" class="checker-title">② 받은 답 붙여넣기</h2>
+      <p class="muted small checker-help">붙여넣은 글은 이 브라우저 안에서만 읽습니다.</p>
+      <div class="checker-row">
+        <label for="asked" class="small">어느 AI에게 받았나요? (선택)</label>
+        <select id="asked" aria-describedby="model-note">
+          <option value="">선택 안 함</option>
+          {surfaces.map((s) => <option value={s.modelId}>{s.name}</option>)}
+        </select>
+      </div>
+      <p id="model-note" class="small muted" hidden></p>
+      <div class="answer-label">
+        <label for="answer" class="small">받은 답</label>
+        <span id="carried" class="small" hidden>검색칸에 붙여넣은 답을 옮겼어요.</span>
+        <button type="button" id="clear" hidden>모두 지우기</button>
+      </div>
+      <textarea id="answer" rows="3" placeholder="여기에 AI에게 받은 답을 붙여넣으세요" autocomplete="off" spellcheck="false"></textarea>
+      <div class="verdict" id="verdict" hidden>
+        <div class="result-title">
+          <strong id="result-label"></strong><span class="small">최근 4주 기록 기준</span>
+        </div>
+        <p class="verdict-headline"></p>
+        <button type="button" id="find-name" class="btn" hidden>이름으로 찾기</button>
+        <div class="stats">
+          {stats.map(([tag, label, range]) => (
+            <button type="button" data-stat={tag}>
+              <b>0</b><strong>{label}</strong><small>{range}</small>
+            </button>
+          ))}
+        </div>
+        <p class="verdict-missing"></p>
+      </div>
+      <span class="visually-hidden" id="result-status" role="status" aria-atomic="true"></span>
+      <p class="muted small" id="caution" hidden>맞장구가 언급 횟수로 나눈 분류입니다. 품질을 보증하지 않습니다. <a href="/about">계산 방법</a></p>
+      <div class="highlight" id="highlight" hidden role="group" aria-label="붙여넣은 답에서 찾은 이름"></div>
+      <div id="mark-key" class="small" hidden><mark class="mark-together">함께 말함</mark> <mark class="mark-split">엇갈림</mark> <mark class="mark-solo">한 곳만</mark></div>
+      <div class="share" id="share" hidden>
+        <button type="button" class="btn" data-share="link">링크 복사</button>
+        <button type="button" class="btn" data-share="text">결과 문장 복사</button>
+        <button type="button" class="btn btn-primary" data-share="native" hidden>공유하기</button>
+        <span class="small muted share-status" role="status"></span>
+      </div>
+
+      <textarea id="manual-copy" aria-label="직접 복사할 결과" readonly hidden></textarea>
+      {
+        view.examples.length > 0 && (
+          <div class="examples">
+            <p class="small muted examples-label">받은 답이 없나요? 이번 주 AI 답에 나온 이름으로 해 보세요.</p>
+            <div class="example-buttons">
+              {view.examples.map((e) => (
+                <button type="button" class="btn example-btn" data-example={e.modelId}>
+                  {e.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="names-title">
+    <h2 id="names-title" class="section-title">최근 4주에 나온 이름 {spread.brands}개</h2>
+    {view.emptyAnswers.length > 0 && <p class="small muted">이번 주 답이 없는 AI · {view.emptyAnswers.join(', ')} (4주 기록은 그대로 셉니다)</p>}
+    {brands.length ? <NameTable view={view} /> : <p class="notice">이 질문에서는 아직 이름이 나온 답이 없습니다. <a href="/#topics">다른 주제 보기</a></p>}
+  </section>
+
+  <section class="wrap section" aria-labelledby="sources-title">
+    <h2 id="sources-title" class="section-title">이 답들이 근거로 든 곳</h2>
+    <p class={view.pages.length ? 'section-lead' : 'small muted'}>{citationSummary(view)}</p>
+    {
+      view.pages.length > 0 && (
+        <>
+          <ul class="pages">
+            {topPages.map((p) => {
+              const href = safeHref(p.url);
+              return (
+                <li class="page">
+                  {href ? (
+                    <a href={href} rel="noopener nofollow ugc" class="page-title">
+                      {p.title || p.domain}
+                    </a>
+                  ) : (
+                    <span class="page-title">{p.title || p.domain}</span>
+                  )}
+                  <span class="small muted">
+                    {p.domain}
+                    {p.type && ` · ${SOURCE_TYPE_LABEL[p.type]}`} · {p.modelIds.map(nameOf).join(', ')}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          {restPages.length > 0 && (
+            <details class="fold">
+              <summary class="fold-summary">인용 페이지 {restPages.length}개 더 보기</summary>
+              <ul class="pages">
+                {restPages.map((p) => {
+                  const href = safeHref(p.url);
+                  return (
+                    <li class="page">
+                      {href ? (
+                        <a href={href} rel="noopener nofollow ugc" class="page-title">
+                          {p.title || p.domain}
+                        </a>
+                      ) : (
+                        <span class="page-title">{p.title || p.domain}</span>
+                      )}
+                      <span class="small muted">
+                        {p.domain}
+                        {p.type && ` · ${SOURCE_TYPE_LABEL[p.type]}`} · {p.modelIds.map(nameOf).join(', ')}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
+          )}
+        </>
+      )
+    }
+
+    {
+      view.typeRows.length > 0 && (
+        <div class="types">
+          <h3 class="types-title">{view.categoryName ?? '이 카테고리'} 답들이 인용한 사이트 종류</h3>
+          <p class="small muted">{view.typeWeek && `${shortDate(view.typeWeek)} 시작 주, `}AI별 답 가운데 해당 종류를 인용한 답의 수입니다.</p>
+          <table class="matrix sources" role="table" style={`--n:${panel}`}>
+            <caption class="visually-hidden">사이트 종류별 인용한 답 수와 전체 답 수</caption>
+            <thead role="rowgroup"><tr role="row"><th class="meta" role="columnheader" scope="col">사이트 종류</th><SurfaceHead surfaces={surfaces} /></tr></thead>
+            <tbody role="rowgroup">
+              {view.typeRows.map((row) => (
+                <tr role="row" class="item">
+                  <th scope="row" role="rowheader">{row.label}</th>
+                  {row.bySurface.map(({ name, share }) => (
+                    <td role="cell" class="ai" aria-label={share.percent === null ? `${name}, 자료 없음` : `${name}, ${share.answers}건 중 ${share.responses}건`}>
+                      {share.percent === null ? '–' : <>
+                        <span class="long">{share.answers}건 중 {share.responses}건</span>
+                        <span class="short">{share.responses}/{share.answers}</span>
+                        <span class="track"><i style={`width:${share.percent}%`} /></span>
+                      </>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+  </section>
+
+  {
+    view.regionLinks.length > 1 && (
+      <section class="wrap section" aria-labelledby="regions-title">
+        <h2 id="regions-title" class="section-title">다른 지역에서는</h2>
+        <p class="section-lead">같은 업종을 지역마다 따로 물은 기록입니다.</p>
+        <ul class="region-links">
+          {view.regionLinks.map((r) => (
+            <li>
+              {r.current ? (
+                <span class="btn region-current" aria-current="page">{r.regionNameKo}</span>
+              ) : (
+                <a class="btn" href={`${r.stored ? '/q/' : '/live/'}${r.slug}`}>{r.regionNameKo}</a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="wrap section more">
+    <p class="small">
+      <a href={genrankQuestionUrl(q.slug)} rel="noopener">AI 답변 원문은 GenRank.com에서 보기 ↗</a>
+      {leaf && !regional && (
+        <>
+          {' · '}
+          <a href={genrankCategoryUrl(leaf)} rel="noopener">{view.categoryName ?? '카테고리'} 전체 순위 ↗</a>
+        </>
+      )}
+    </p>
+  </section>
+
+  <script type="application/json" id="mj-data" set:html={payload} />
+</article>
+
+<script>
+  import { mountAnswerBox } from '../scripts/answer-box';
+  mountAnswerBox();
+</script>
+
+<style>
+  .report-head {
+    padding-top: 24px;
+    display: grid;
+    gap: 8px;
+  }
+  .eyebrow {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .live-chip {
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+  .question {
+    font-size: clamp(24px, 5.5vw, 32px);
+    letter-spacing: -0.03em;
+  }
+  .report-meta {
+    margin: 0;
+    font-size: 14px;
+  }
+  .notice {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--split-soft);
+    color: var(--ink);
+    font-size: 14px;
+  }
+
+  /* ---- answer checker ---- */
+  .checker-wrap {
+    margin-top: 20px;
+  }
+  :global(html:not(.js)) .checker { display: none; }
+  .checker {
+    padding: 18px 16px;
+    display: grid;
+    gap: 12px;
+    border-color: var(--line-strong);
+  }
+  .checker > * {
+    min-width: 0;
+  }
+  @media (min-width: 560px) {
+    .checker {
+      padding: 24px;
+    }
+  }
+  .checker-title {
+    font-size: 19px;
+  }
+  .checker-help {
+    margin: -6px 0 0;
+  }
+  .checker-row {
+    display: grid;
+    gap: 4px;
+  }
+  @media (min-width: 560px) {
+    .checker-row {
+      grid-template-columns: max-content minmax(0, 260px);
+      align-items: center;
+      gap: 12px;
+    }
+  }
+  .wrap { max-width: 912px; }
+  .answer-label, .result-title { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .answer-label { min-height: 44px; margin: -8px 0; }
+  #clear { font: inherit; font-size: 14px; min-height: 44px; color: var(--ink-2); background: transparent; border: none; cursor: pointer; text-decoration: underline; }
+  #answer { min-height: 100px; }
+  #caution, #model-note { margin: 0; }
+  .verdict { padding: 16px; display: grid; gap: 10px; background: var(--surface-2); border: 1px dashed var(--ink-3); border-radius: var(--radius-sm); }
+  [data-mode="mine"] .verdict, [data-mode="shared"] .verdict { background: var(--accent-soft); border: 1px solid var(--accent); }
+  #find-name { justify-self: start; }
+  .verdict-headline { font-size: 20px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stats button { font: inherit; font-size: 14px; color: inherit; display: grid; justify-items: center; align-content: start; background: transparent; padding: 4px 8px; border: none; }
+  .stats button + button { border-left: 1px solid var(--line-strong); }
+  .stats button:enabled { cursor: pointer; }
+  .stats button:enabled strong { text-decoration: underline; text-underline-offset: 3px; }
+  .stats button:enabled:hover { background: var(--surface); }
+  .stats b { font-size: 30px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .stats small { font-size: 13px; text-wrap: balance; }
+  .verdict-missing { color: inherit; }
+  #mark-key { display: flex; gap: 12px; }
+  @media(max-width:559px) {
+    .stats { grid-template-columns: repeat(2,1fr); row-gap: 10px; }
+    .stats button + button:nth-child(3) { border-left: 0; }
+    .verdict { padding: 12px; }
+  }
+  .share {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .share .btn[data-share='native'] {
+    grid-column: 1 / -1;
+  }
+  .share-status {
+    grid-column: 1 / -1;
+    min-height: 1.2em;
+    margin: 0;
+  }
+  .share-status:empty {
+    display: none;
+  }
+  @media (min-width: 560px) {
+    .share {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .share-status {
+      min-height: 0;
+    }
+  }
+  .highlight {
+    white-space: pre-wrap;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-size: 15px;
+    max-height: 220px;
+    overflow: auto;
+  }
+  .examples {
+    border-top: 1px dashed var(--line-strong);
+    padding-top: 12px;
+    display: grid;
+    gap: 6px;
+  }
+  .examples-label {
+    margin: 0;
+  }
+  .example-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 2px 2px 8px;
+    margin: 0 -2px;
+
+  }
+  .example-btn {
+    flex: none;
+    font-size: 14px;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+
+  .fold-summary { text-align: center; }
+  /* ---- sources ---- */
+  .pages {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .fold {
+    margin-bottom: 24px;
+  }
+  .fold > :not(summary) {
+    margin-top: 12px;
+  }
+  .fold[open] > summary {
+    margin-bottom: 4px;
+  }
+  .page {
+    display: grid;
+    gap: 2px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .page-title {
+    font-weight: 600;
+    display: inline-block;
+    padding-block: 10px;
+    min-height: 44px;
+    margin-block: -10px;
+  }
+  .types {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .types-title {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  .types > p {
+    margin: 0 0 14px;
+  }
+  .sources td, .sources tbody th { padding: 10px 4px; font-size: 13px; }
+  .track { display: block; height: 5px; margin: 4px auto 0; width: 80%; background: var(--line); }
+  .track i { display: block; height: 100%; background: var(--ink-2); }
+  @media(max-width:719px) {
+    .sources tbody th { grid-column: 1/-1; text-align: left; padding: 8px 4px 0; }
+    .sources td.ai { padding: 2px 0; }
+  }
+  .region-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .region-current {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .more p {
+    margin: 0 0 8px;
+  }
+</style>

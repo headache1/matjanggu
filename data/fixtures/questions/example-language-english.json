@@ -1,0 +1,3738 @@
+{
+ "question": {
+  "slug": "example-language-english",
+  "text": "영어 회화 공부 앱 추천해 줘",
+  "intent": "best",
+  "regionId": null,
+  "categoryKeys": [
+   "example-language-app"
+  ],
+  "status": "active",
+  "replacedBy": null
+ },
+ "weekStart": "2026-12-13",
+ "methodologyVersion": "7.1",
+ "window": {
+  "fromWeek": "2026-11-22",
+  "toWeek": "2026-12-13"
+ },
+ "surfaces": [
+  {
+   "modelId": "example/chatgpt",
+   "name": "ChatGPT",
+   "weight": 0.24
+  },
+  {
+   "modelId": "example/naver-briefing",
+   "name": "네이버 AI 브리핑",
+   "weight": 0.21
+  },
+  {
+   "modelId": "example/claude",
+   "name": "Claude",
+   "weight": 0.18
+  },
+  {
+   "modelId": "example/gemini",
+   "name": "Gemini",
+   "weight": 0.15
+  },
+  {
+   "modelId": "example/google-overview",
+   "name": "구글 AI 개요",
+   "weight": 0.12
+  },
+  {
+   "modelId": "example/naver-tab",
+   "name": "네이버 AI탭",
+   "weight": 0.1
+  }
+ ],
+ "entities": [
+  {
+   "id": "fx-example-language-app-1",
+   "slug": "example-language-app-1",
+   "name": "예시말랑 하늘"
+  },
+  {
+   "id": "fx-example-language-app-2",
+   "slug": "example-language-app-2",
+   "name": "예시말랑 바다"
+  },
+  {
+   "id": "fx-example-language-app-3",
+   "slug": "example-language-app-3",
+   "name": "예시말랑 숲"
+  },
+  {
+   "id": "fx-example-language-app-4",
+   "slug": "example-language-app-4",
+   "name": "예시말랑 노을"
+  },
+  {
+   "id": "fx-example-language-app-5",
+   "slug": "example-language-app-5",
+   "name": "예시말랑 별빛"
+  },
+  {
+   "id": "fx-example-language-app-6",
+   "slug": "example-language-app-6",
+   "name": "예시말랑 들판"
+  },
+  {
+   "id": "fx-example-language-app-7",
+   "slug": "example-language-app-7",
+   "name": "예시말랑 구름"
+  },
+  {
+   "id": "fx-example-language-app-8",
+   "slug": "example-language-app-8",
+   "name": "예시말랑 이슬"
+  },
+  {
+   "id": "fx-example-language-app-9",
+   "slug": "example-language-app-9",
+   "name": "예시말랑 바람"
+  },
+  {
+   "id": "fx-example-language-app-10",
+   "slug": "example-language-app-10",
+   "name": "예시말랑 햇살"
+  }
+ ],
+ "cells": [
+  {
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/chatgpt",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1.25,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-briefing",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 1,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/claude",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1.5,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/gemini",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1.75,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/google-overview",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 1.3333333333333333,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-tab",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/chatgpt",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 2.3333333333333335,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-briefing",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 2,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/claude",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 2,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/gemini",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 1.25,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/google-overview",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 2.25,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-tab",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 2.25,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/chatgpt",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 2.25,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-briefing",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 3,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/claude",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 2.75,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/gemini",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 3,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/google-overview",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 2,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-tab",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 2.6666666666666665,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/chatgpt",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 4,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-briefing",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 3,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/claude",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 3.6666666666666665,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/gemini",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 4,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/google-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-tab",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 4,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/chatgpt",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 4.25,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-briefing",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 4.333333333333333,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/claude",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/gemini",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 4,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/google-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-tab",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 4,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/chatgpt",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 5,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-briefing",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 5.5,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/claude",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 4.666666666666667,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/gemini",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 5,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/google-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-tab",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/chatgpt",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-briefing",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/claude",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/gemini",
+   "trials": 4,
+   "mentions": 3,
+   "meanRank": 5.333333333333333,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/google-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-tab",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/chatgpt",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-briefing",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/claude",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/gemini",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/google-overview",
+   "trials": 4,
+   "mentions": 1,
+   "meanRank": 3,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-tab",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/chatgpt",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-briefing",
+   "trials": 4,
+   "mentions": 2,
+   "meanRank": 5.5,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/claude",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/gemini",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/google-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-tab",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/chatgpt",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-briefing",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/claude",
+   "trials": 4,
+   "mentions": 4,
+   "meanRank": 5.5,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/gemini",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/google-overview",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  },
+  {
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-tab",
+   "trials": 4,
+   "mentions": 0,
+   "meanRank": null,
+   "cited": null
+  }
+ ],
+ "answersThisWeek": [
+  {
+   "modelId": "example/chatgpt",
+   "status": "ok",
+   "entities": [
+    {
+     "id": "fx-example-language-app-1",
+     "name": "예시말랑 하늘",
+     "rank": 1
+    },
+    {
+     "id": "fx-example-language-app-2",
+     "name": "예시말랑 바다",
+     "rank": 2
+    },
+    {
+     "id": "fx-example-language-app-3",
+     "name": "예시말랑 숲",
+     "rank": 3
+    },
+    {
+     "id": "fx-example-language-app-4",
+     "name": "예시말랑 노을",
+     "rank": 4
+    },
+    {
+     "id": "fx-example-language-app-5",
+     "name": "예시말랑 별빛",
+     "rank": 5
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://blog.example.com/example-language-english/1",
+     "domain": "blog.example.com",
+     "title": "예시 블로그 후기 모음",
+     "type": "social"
+    },
+    {
+     "url": "https://map.example.com/example-language-english/2",
+     "domain": "map.example.com",
+     "title": "예시 지도 장소 정보",
+     "type": "directory"
+    }
+   ]
+  },
+  {
+   "modelId": "example/naver-briefing",
+   "status": "ok",
+   "entities": [
+    {
+     "id": "fx-example-language-app-2",
+     "name": "예시말랑 바다",
+     "rank": 1
+    },
+    {
+     "id": "fx-example-language-app-4",
+     "name": "예시말랑 노을",
+     "rank": 2
+    },
+    {
+     "id": "fx-example-language-app-3",
+     "name": "예시말랑 숲",
+     "rank": 3
+    },
+    {
+     "id": "fx-example-language-app-5",
+     "name": "예시말랑 별빛",
+     "rank": 4
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://news.example.co.kr/example-language-english/1",
+     "domain": "news.example.co.kr",
+     "title": "예시 신문 기사",
+     "type": "media"
+    },
+    {
+     "url": "https://shop.example.com/example-language-english/2",
+     "domain": "shop.example.com",
+     "title": "예시 쇼핑 상품 페이지",
+     "type": "shopping"
+    }
+   ]
+  },
+  {
+   "modelId": "example/claude",
+   "status": "ok",
+   "entities": [
+    {
+     "id": "fx-example-language-app-3",
+     "name": "예시말랑 숲",
+     "rank": 1
+    },
+    {
+     "id": "fx-example-language-app-2",
+     "name": "예시말랑 바다",
+     "rank": 2
+    },
+    {
+     "id": "fx-example-language-app-1",
+     "name": "예시말랑 하늘",
+     "rank": 3
+    },
+    {
+     "id": "fx-example-language-app-6",
+     "name": "예시말랑 들판",
+     "rank": 4
+    },
+    {
+     "id": "fx-example-language-app-10",
+     "name": "예시말랑 햇살",
+     "rank": 5
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://cafe.example.net/example-language-english/1",
+     "domain": "cafe.example.net",
+     "title": "예시 커뮤니티 추천 글",
+     "type": "community"
+    },
+    {
+     "url": "https://wiki.example.org/example-language-english/2",
+     "domain": "wiki.example.org",
+     "title": "예시 백과 문서",
+     "type": "reference"
+    },
+    {
+     "url": "https://shop.example.com/example-language-english/3",
+     "domain": "shop.example.com",
+     "title": "예시 쇼핑 상품 페이지",
+     "type": "shopping"
+    },
+    {
+     "url": "https://portal.example.com/example-language-english/4",
+     "domain": "portal.example.com",
+     "title": "예시 포털 정리",
+     "type": "portal"
+    }
+   ]
+  },
+  {
+   "modelId": "example/gemini",
+   "status": "ok",
+   "entities": [
+    {
+     "id": "fx-example-language-app-1",
+     "name": "예시말랑 하늘",
+     "rank": 1
+    },
+    {
+     "id": "fx-example-language-app-2",
+     "name": "예시말랑 바다",
+     "rank": 2
+    },
+    {
+     "id": "fx-example-language-app-3",
+     "name": "예시말랑 숲",
+     "rank": 3
+    },
+    {
+     "id": "fx-example-language-app-4",
+     "name": "예시말랑 노을",
+     "rank": 4
+    },
+    {
+     "id": "fx-example-language-app-7",
+     "name": "예시말랑 구름",
+     "rank": 5
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://blog.example.com/example-language-english/1",
+     "domain": "blog.example.com",
+     "title": "예시 블로그 후기 모음",
+     "type": "social"
+    },
+    {
+     "url": "https://news.example.co.kr/example-language-english/2",
+     "domain": "news.example.co.kr",
+     "title": "예시 신문 기사",
+     "type": "media"
+    },
+    {
+     "url": "https://shop.example.com/example-language-english/3",
+     "domain": "shop.example.com",
+     "title": "예시 쇼핑 상품 페이지",
+     "type": "shopping"
+    },
+    {
+     "url": "https://portal.example.com/example-language-english/4",
+     "domain": "portal.example.com",
+     "title": "예시 포털 정리",
+     "type": "portal"
+    }
+   ]
+  },
+  {
+   "modelId": "example/google-overview",
+   "status": "ok",
+   "entities": [
+    {
+     "id": "fx-example-language-app-2",
+     "name": "예시말랑 바다",
+     "rank": 1
+    },
+    {
+     "id": "fx-example-language-app-3",
+     "name": "예시말랑 숲",
+     "rank": 2
+    },
+    {
+     "id": "fx-example-language-app-8",
+     "name": "예시말랑 이슬",
+     "rank": 3
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://wiki.example.org/example-language-english/1",
+     "domain": "wiki.example.org",
+     "title": "예시 백과 문서",
+     "type": "reference"
+    }
+   ]
+  },
+  {
+   "modelId": "example/naver-tab",
+   "status": "ok",
+   "entities": [
+    {
+     "id": "fx-example-language-app-1",
+     "name": "예시말랑 하늘",
+     "rank": 1
+    },
+    {
+     "id": "fx-example-language-app-2",
+     "name": "예시말랑 바다",
+     "rank": 2
+    },
+    {
+     "id": "fx-example-language-app-3",
+     "name": "예시말랑 숲",
+     "rank": 3
+    }
+   ],
+   "citations": [
+    {
+     "url": "https://cafe.example.net/example-language-english/1",
+     "domain": "cafe.example.net",
+     "title": "예시 커뮤니티 추천 글",
+     "type": "community"
+    },
+    {
+     "url": "https://map.example.com/example-language-english/2",
+     "domain": "map.example.com",
+     "title": "예시 지도 장소 정보",
+     "type": "directory"
+    },
+    {
+     "url": "https://shop.example.com/example-language-english/3",
+     "domain": "shop.example.com",
+     "title": "예시 쇼핑 상품 페이지",
+     "type": "shopping"
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-10-25",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-01",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-08",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-15",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-22",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-11-29",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-06",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/chatgpt",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/chatgpt",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-briefing",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-briefing",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/claude",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/claude",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/gemini",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/gemini",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/google-overview",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/google-overview",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-1",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-2",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-3",
+   "modelId": "example/naver-tab",
+   "mentioned": true
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-4",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-5",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-6",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-7",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-8",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-9",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  },
+  {
+   "weekStart": "2026-12-13",
+   "entityId": "fx-example-language-app-10",
+   "modelId": "example/naver-tab",
+   "mentioned": false
+  }
+ ]
+}

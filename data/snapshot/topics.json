@@ -1,0 +1,536 @@
+{
+ "categories": [
+  {
+   "key": "places-cafes",
+   "nameKo": "카페 및 베이커리",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "cafes-best-general",
+     "text": "카페 프랜차이즈 순위 알려줘"
+    },
+    {
+     "slug": "cafes-best-general-5",
+     "text": "빵 맛있는 베이커리 프랜차이즈 추천해 줘"
+    },
+    {
+     "slug": "cafes-transactional-general",
+     "text": "저가 커피 브랜드 중에 맛있는 곳 어디야?"
+    }
+   ]
+  },
+  {
+   "key": "services-restaurant-brands",
+   "nameKo": "외식 프랜차이즈",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "restaurant-brands-best-general",
+     "text": "치킨 프랜차이즈 순위 알려줘"
+    },
+    {
+     "slug": "restaurant-brands-best-general-3",
+     "text": "햄버거 프랜차이즈 중에 어디가 제일 맛있어?"
+    },
+    {
+     "slug": "restaurant-brands-best-general-4",
+     "text": "떡볶이 프랜차이즈 추천해 줘"
+    }
+   ]
+  },
+  {
+   "key": "software-entertainment-videostreaming",
+   "nameKo": "영상 스트리밍 앱",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "entertainment-videostreaming-best-general-3",
+     "text": "국내 드라마랑 예능 보기 좋은 OTT는?"
+    },
+    {
+     "slug": "video-streaming-apps-ko",
+     "text": "가장 좋은 영상 스트리밍 앱은?"
+    },
+    {
+     "slug": "video-streaming-apps-offer-value-subscription-price-ko",
+     "text": "구독료 대비 가성비 좋은 영상 스트리밍 앱은?"
+    }
+   ]
+  },
+  {
+   "key": "software-entertainment-musicstreaming",
+   "nameKo": "음악 스트리밍 앱",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "entertainment-musicstreaming-best-general-3",
+     "text": "무료로 음악 들을 수 있는 앱 뭐가 있어?"
+    },
+    {
+     "slug": "music-streaming-apps-ko",
+     "text": "가장 좋은 음악 스트리밍 앱은?"
+    },
+    {
+     "slug": "music-streaming-apps-high-quality-audio-ko",
+     "text": "고음질로 듣기 좋은 음악 스트리밍 앱은?"
+    }
+   ]
+  },
+  {
+   "key": "software-entertainment-live",
+   "nameKo": "라이브 스트리밍 플랫폼",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "entertainment-best-general-15",
+     "text": "라이브 방송 보기 좋은 플랫폼 추천해 줘"
+    },
+    {
+     "slug": "entertainment-live-best-general",
+     "text": "게임 방송 보기 좋은 스트리밍 플랫폼 어디야?"
+    },
+    {
+     "slug": "entertainment-live-best-general-2",
+     "text": "개인 방송 처음 시작하기 좋은 플랫폼 추천해 줘"
+    }
+   ]
+  },
+  {
+   "key": "software-ecommerce-platforms",
+   "nameKo": "이커머스 플랫폼",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "e-commerce-platforms-easiest-beginners-launching-first-store-ko",
+     "text": "초보자가 온라인 스토어 열기 가장 좋은 이커머스 플랫폼은?"
+    },
+    {
+     "slug": "ecommerce-platforms-best-general",
+     "text": "처음 온라인 판매할 때 입점하기 좋은 오픈마켓은?"
+    },
+    {
+     "slug": "e-commerce-platforms-ko",
+     "text": "온라인 쇼핑몰을 만들기에 가장 좋은 이커머스 플랫폼은?"
+    }
+   ]
+  },
+  {
+   "key": "services-food",
+   "nameKo": "음식 배달 및 밀키트",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "food-delivery-services-ko",
+     "text": "가장 좋은 음식 배달 서비스는?"
+    },
+    {
+     "slug": "food-best-general",
+     "text": "새벽배송 장보기 어디가 좋아?"
+    },
+    {
+     "slug": "food-best-general-2",
+     "text": "반찬 배달 서비스 추천해 줘"
+    }
+   ]
+  },
+  {
+   "key": "products-fashion-luggage",
+   "nameKo": "캐리어 및 여행가방",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "fashion-luggage-best-general",
+     "text": "캐리어 브랜드 순위 알려줘"
+    },
+    {
+     "slug": "budget-friendly-suitcases-ko",
+     "text": "가성비 좋은 캐리어는?"
+    },
+    {
+     "slug": "fashion-luggage-best-size-capacity",
+     "text": "장기 여행용 28인치 캐리어 추천해 줘"
+    }
+   ]
+  },
+  {
+   "key": "places-accommodations",
+   "nameKo": "호텔 및 숙박",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "accommodations-best-pet-friendly",
+     "text": "애견 동반 숙소 추천해 줘"
+    },
+    {
+     "slug": "accommodations-best-hocance",
+     "text": "호캉스로 인기 많은 호텔 추천해 줘"
+    },
+    {
+     "slug": "accommodations-best-pool-villa",
+     "text": "커플 여행 가기 좋은 풀빌라 추천해 줘"
+    }
+   ]
+  },
+  {
+   "key": "places-travel-attractions",
+   "nameKo": "관광 명소",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "travel-attractions-best-general",
+     "text": "국내 관광 명소 추천해 줘"
+    },
+    {
+     "slug": "attractions-families-ko",
+     "text": "가족이 가기 좋은 명소는?"
+    },
+    {
+     "slug": "travel-attractions-best-general-4",
+     "text": "데이트하기 좋은 명소 추천해 줘"
+    }
+   ]
+  },
+  {
+   "key": "products-electronics-computers",
+   "nameKo": "컴퓨터 및 노트북",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "electronics-computers-best-general",
+     "text": "대학생 노트북 추천해 줘"
+    },
+    {
+     "slug": "budget-laptops-strong-performance-ko",
+     "text": "가성비 좋은 고성능 노트북은?"
+    },
+    {
+     "slug": "electronics-computers-best-general-2",
+     "text": "게이밍 노트북 추천해 줘"
+    }
+   ]
+  },
+  {
+   "key": "products-home-appliances-small",
+   "nameKo": "소형 주방가전",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "home-appliances-small-best-air-fryer",
+     "text": "대용량 에어프라이어 추천해 줘"
+    },
+    {
+     "slug": "home-appliances-small-transactional-air-fryer",
+     "text": "5만원 이하 가성비 에어프라이어 추천해 줘"
+    },
+    {
+     "slug": "home-appliances-small-best-food-disposer",
+     "text": "1인 가구용 음식물처리기 추천해 줘"
+    }
+   ]
+  },
+  {
+   "key": "products-electronics-phones",
+   "nameKo": "스마트폰 및 태블릿",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "electronics-phones-best-general-2",
+     "text": "가성비 좋은 스마트폰 추천해 줘"
+    },
+    {
+     "slug": "electronics-phones-best-general-3",
+     "text": "카메라 좋은 스마트폰 추천해 줘"
+    },
+    {
+     "slug": "smartphones-available-today-ko",
+     "text": "현재 가장 좋은 스마트폰은?"
+    }
+   ]
+  },
+  {
+   "key": "products-beauty-mens",
+   "nameKo": "남성 화장품",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "beauty-mens-best-general",
+     "text": "남자 화장품 브랜드 순위 알려줘"
+    },
+    {
+     "slug": "beauty-mens-best-general-2",
+     "text": "남자 올인원 화장품 추천해 줘"
+    },
+    {
+     "slug": "beauty-mens-best-general-3",
+     "text": "지성 피부 남자 스킨로션 세트 추천해 줘"
+    }
+   ]
+  },
+  {
+   "key": "products-baby-toys",
+   "nameKo": "장난감",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "baby-toys-best-sensory-toys-2",
+     "text": "아기 사운드북 인기 있는 거 추천해 줘"
+    },
+    {
+     "slug": "baby-toys-best-wooden-toys",
+     "text": "원목 장난감 유명한 브랜드 추천해 줘"
+    },
+    {
+     "slug": "baby-toys-best-educational-blocks",
+     "text": "돌 아기 블록 교구 추천해 줘"
+    }
+   ]
+  },
+  {
+   "key": "products-baby-boardgames",
+   "nameKo": "보드게임 및 퍼즐",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "board-games-families-kids-ko",
+     "text": "아이와 가족이 함께 즐기기 좋은 보드게임은?"
+    },
+    {
+     "slug": "baby-boardgames-best-general",
+     "text": "초등학생이랑 하기 좋은 보드게임 추천해 줘"
+    },
+    {
+     "slug": "baby-boardgames-best-toddler-boardgames-2",
+     "text": "5세 아이랑 하기 좋은 보드게임 뭐 있어?"
+    }
+   ]
+  },
+  {
+   "key": "services-education-home-learning",
+   "nameKo": "학습지 및 스마트 학습",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "education-best-general",
+     "text": "초등학생 학습지 뭐가 좋아?"
+    },
+    {
+     "slug": "education-home-learning-best-general",
+     "text": "유아 학습지 추천해 줘"
+    },
+    {
+     "slug": "education-home-learning-best-general-3",
+     "text": "태블릿으로 하는 스마트 학습 뭐가 좋아?"
+    }
+   ]
+  },
+  {
+   "key": "services-education-language",
+   "nameKo": "외국어학원",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "education-language-best-speaking-conversation-2",
+     "text": "일본어 회화 잘 가르치는 학원 추천해 줘"
+    },
+    {
+     "slug": "education-language-best-speaking-conversation",
+     "text": "원어민 회화 수업 좋은 외국어학원 추천해 줘"
+    },
+    {
+     "slug": "education-language-best-one-on-one",
+     "text": "일대일 외국어 학원 괜찮은 곳 추천해 줘"
+    }
+   ]
+  },
+  {
+   "key": "software-ecommerce-sitebuilders",
+   "nameKo": "웹사이트 빌더",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "website-builders-offer-value-money-ko",
+     "text": "가성비 좋은 웹사이트 빌더는?"
+    },
+    {
+     "slug": "website-builders-small-businesses-ko",
+     "text": "소상공인에게 가장 좋은 웹사이트 빌더는?"
+    },
+    {
+     "slug": "website-builders-ko",
+     "text": "가장 좋은 웹사이트 빌더는?"
+    }
+   ]
+  },
+  {
+   "key": "places-study-cafes",
+   "nameKo": "스터디카페 및 독서실",
+   "sensitive": false,
+   "questions": [
+    {
+     "slug": "study-cafes-best-general",
+     "text": "유명한 스터디카페 프랜차이즈 뭐 있어?"
+    },
+    {
+     "slug": "study-cafes-best-general-2",
+     "text": "수험생이 다니기 좋은 프리미엄 독서실 브랜드 추천해 줘"
+    },
+    {
+     "slug": "study-cafes-best-general-3",
+     "text": "노트북 쓰기 편한 스터디카페 추천해 줘"
+    }
+   ]
+  }
+ ],
+ "regional": [
+  {
+   "leafKey": "places-cafes",
+   "leafNameKo": "카페 및 베이커리",
+   "questions": [
+    {
+     "slug": "places-cafes--asan",
+     "text": "아산 카페 추천해 줘",
+     "regionId": "b8c144ab-91b3-4ebd-b0fd-94e7cc57dd0e",
+     "regionNameKo": "아산시"
+    },
+    {
+     "slug": "places-cafes--busan-haeundae",
+     "text": "해운대 카페 추천해 줘",
+     "regionId": "3d2b7da0-6a73-4350-8ec4-53a0d0acfdd0",
+     "regionNameKo": "해운대구"
+    },
+    {
+     "slug": "places-cafes--busan-seomyeon",
+     "text": "서면 카페 추천해 줘",
+     "regionId": "5dc0958a-d010-4325-a875-4a72502421c6",
+     "regionNameKo": "부산진구"
+    },
+    {
+     "slug": "places-cafes--changwon",
+     "text": "창원 카페 추천해 줘",
+     "regionId": "4457fb24-8f32-455c-993c-912a9df06ee6",
+     "regionNameKo": "창원시"
+    }
+   ]
+  },
+  {
+   "leafKey": "services-beauty-hair",
+   "leafNameKo": "미용실",
+   "questions": [
+    {
+     "slug": "services-beauty-hair--asan",
+     "text": "아산 미용실 추천해 줘",
+     "regionId": "b8c144ab-91b3-4ebd-b0fd-94e7cc57dd0e",
+     "regionNameKo": "아산시"
+    },
+    {
+     "slug": "services-beauty-hair--busan-haeundae",
+     "text": "해운대 미용실 추천해 줘",
+     "regionId": "3d2b7da0-6a73-4350-8ec4-53a0d0acfdd0",
+     "regionNameKo": "해운대구"
+    },
+    {
+     "slug": "services-beauty-hair--busan-seomyeon",
+     "text": "서면 미용실 추천해 줘",
+     "regionId": "5dc0958a-d010-4325-a875-4a72502421c6",
+     "regionNameKo": "부산진구"
+    },
+    {
+     "slug": "services-beauty-hair--changwon",
+     "text": "창원 미용실 추천해 줘",
+     "regionId": "4457fb24-8f32-455c-993c-912a9df06ee6",
+     "regionNameKo": "창원시"
+    }
+   ]
+  },
+  {
+   "leafKey": "services-beauty-spa",
+   "leafNameKo": "스파 및 마사지",
+   "questions": [
+    {
+     "slug": "services-beauty-spa--asan",
+     "text": "아산 마사지 잘하는 곳 추천해 줘",
+     "regionId": "b8c144ab-91b3-4ebd-b0fd-94e7cc57dd0e",
+     "regionNameKo": "아산시"
+    },
+    {
+     "slug": "services-beauty-spa--busan-haeundae",
+     "text": "해운대 마사지 잘하는 곳 추천해 줘",
+     "regionId": "3d2b7da0-6a73-4350-8ec4-53a0d0acfdd0",
+     "regionNameKo": "해운대구"
+    },
+    {
+     "slug": "services-beauty-spa--busan-seomyeon",
+     "text": "서면 마사지 잘하는 곳 추천해 줘",
+     "regionId": "5dc0958a-d010-4325-a875-4a72502421c6",
+     "regionNameKo": "부산진구"
+    },
+    {
+     "slug": "services-beauty-spa--changwon",
+     "text": "창원 마사지 잘하는 곳 추천해 줘",
+     "regionId": "4457fb24-8f32-455c-993c-912a9df06ee6",
+     "regionNameKo": "창원시"
+    }
+   ]
+  },
+  {
+   "leafKey": "services-events-florists",
+   "leafNameKo": "꽃집",
+   "questions": [
+    {
+     "slug": "services-events-florists--asan",
+     "text": "아산 꽃집 추천해 줘",
+     "regionId": "b8c144ab-91b3-4ebd-b0fd-94e7cc57dd0e",
+     "regionNameKo": "아산시"
+    },
+    {
+     "slug": "services-events-florists--busan-haeundae",
+     "text": "해운대 꽃집 추천해 줘",
+     "regionId": "3d2b7da0-6a73-4350-8ec4-53a0d0acfdd0",
+     "regionNameKo": "해운대구"
+    },
+    {
+     "slug": "services-events-florists--busan-seomyeon",
+     "text": "서면 꽃집 추천해 줘",
+     "regionId": "5dc0958a-d010-4325-a875-4a72502421c6",
+     "regionNameKo": "부산진구"
+    },
+    {
+     "slug": "services-events-florists--changwon",
+     "text": "창원 꽃집 추천해 줘",
+     "regionId": "4457fb24-8f32-455c-993c-912a9df06ee6",
+     "regionNameKo": "창원시"
+    }
+   ]
+  },
+  {
+   "leafKey": "services-fitness-gyms",
+   "leafNameKo": "헬스장",
+   "questions": [
+    {
+     "slug": "services-fitness-gyms--asan",
+     "text": "아산 헬스장 추천해 줘",
+     "regionId": "b8c144ab-91b3-4ebd-b0fd-94e7cc57dd0e",
+     "regionNameKo": "아산시"
+    },
+    {
+     "slug": "services-fitness-gyms--busan-haeundae",
+     "text": "해운대 헬스장 추천해 줘",
+     "regionId": "3d2b7da0-6a73-4350-8ec4-53a0d0acfdd0",
+     "regionNameKo": "해운대구"
+    },
+    {
+     "slug": "services-fitness-gyms--busan-seomyeon",
+     "text": "서면 헬스장 추천해 줘",
+     "regionId": "5dc0958a-d010-4325-a875-4a72502421c6",
+     "regionNameKo": "부산진구"
+    },
+    {
+     "slug": "services-fitness-gyms--changwon",
+     "text": "창원 헬스장 추천해 줘",
+     "regionId": "4457fb24-8f32-455c-993c-912a9df06ee6",
+     "regionNameKo": "창원시"
+    }
+   ]
+  }
+ ]
+}

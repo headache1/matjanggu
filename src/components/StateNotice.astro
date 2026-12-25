@@ -1,0 +1,86 @@
+---
+import { GenRankError } from '../lib/genrank/errors';
+import { loadSnapshot } from '../lib/data/snapshot';
+
+interface Props {
+  error: unknown;
+  retryHref?: string;
+}
+
+const { error, retryHref } = Astro.props;
+const code = error instanceof GenRankError ? error.code : 'UNKNOWN';
+
+const MESSAGES: Record<string, { title: string; body: string; retry: boolean }> = {
+  NOT_FOUND: { title: '이 질문은 GenRank.com 기록에 없어요', body: '주소가 바뀌었거나 아직 측정하지 않는 질문입니다.', retry: false },
+  GONE: { title: '이 질문은 기록에서 빠졌어요', body: '다른 주제를 골라 주세요.', retry: false },
+  WEEK_NOT_MEASURED: { title: '아직 측정된 주가 없어요', body: '측정이 끝나면 다시 볼 수 있습니다.', retry: false },
+  QUOTA_EXCEEDED: { title: '오늘 실시간 조회를 다 썼어요', body: '저장된 주제는 그대로 볼 수 있어요. 실시간 조회는 내일 다시 열립니다.', retry: false },
+  RESERVE_REACHED: { title: '오늘 실시간 조회를 다 썼어요', body: '저장된 주제는 그대로 볼 수 있어요. 실시간 조회는 내일 다시 열립니다.', retry: false },
+  RATE_LIMITED: { title: '지금 찾는 사람이 많아요', body: '잠시 뒤 다시 시도해 주세요.', retry: true },
+  UNAVAILABLE: { title: 'GenRank.com 응답이 늦어요', body: '잠시 뒤 다시 시도해 주세요. 저장된 주제는 바로 볼 수 있어요.', retry: true },
+  TIMEOUT: { title: 'GenRank.com 응답이 늦어요', body: '잠시 뒤 다시 시도해 주세요. 저장된 주제는 바로 볼 수 있어요.', retry: true },
+  NO_KEY: { title: '이 사이트에서는 실시간 조회가 꺼져 있어요', body: '저장된 주제는 그대로 볼 수 있어요.', retry: false },
+};
+const msg = MESSAGES[code] ?? { title: '정보를 불러오지 못했어요', body: '잠시 뒤 다시 시도해 주세요.', retry: true };
+
+const { topics } = loadSnapshot();
+const suggestions = topics.categories
+  .filter((c) => !c.sensitive)
+  .flatMap((c) => c.questions.slice(0, 1).map((q) => ({ ...q, category: c.nameKo })))
+  .slice(0, 3);
+---
+
+<section class="state wrap" role="status" data-state={code}>
+  <h1 class="state-title">{msg.title}</h1>
+  <p class="muted">{msg.body}</p>
+  {msg.retry && retryHref && <a class="btn btn-primary" href={retryHref}>다시 시도</a>}
+  {
+    suggestions.length > 0 && (
+      <div class="state-suggest">
+        <p class="small muted">바로 볼 수 있는 주제</p>
+        <ul>
+          {suggestions.map((s) => (
+            <li>
+              <a href={`/q/${s.slug}`}>
+                <span class="small muted">{s.category}</span>
+                <br />“{s.text}”
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .state {
+    padding-top: 40px;
+    display: grid;
+    gap: 12px;
+  }
+  .state-title {
+    font-size: 24px;
+  }
+  .state p {
+    margin: 0;
+  }
+  .state .btn {
+    justify-self: start;
+  }
+  .state-suggest ul {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    display: grid;
+    gap: 8px;
+  }
+  .state-suggest a {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    background: var(--surface);
+  }
+</style>

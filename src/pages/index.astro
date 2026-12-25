@@ -1,0 +1,292 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SearchForm from '../components/SearchForm.astro';
+import TagBadge from '../components/TagBadge.astro';
+import { loadSnapshot } from '../lib/data/snapshot';
+import { mostSplitQuestions, featuredExample } from '../lib/view/context';
+import { displaySurfaces } from '../lib/view/surfaceNames';
+import SurfaceCells from '../components/SurfaceCells.astro';
+import SurfaceHead from '../components/SurfaceHead.astro';
+import { shortDate } from '../lib/domain/week';
+import SourceLine from '../components/SourceLine.astro';
+
+const { manifest, topics } = loadSnapshot();
+const surfaceCount = manifest.surfaces.length;
+const split = mostSplitQuestions(3);
+const demo = featuredExample();
+const featured = demo?.view;
+const demoRows = demo?.example.names.flatMap((name) => featured?.brands.filter((b) => b.name === name) ?? []).slice(0, 6) ?? [];
+const visibleCategories = topics.categories.filter((c) => !c.sensitive);
+const surfaceNames = displaySurfaces(manifest.surfaces).map((s) => s.name).join(', ');
+---
+
+<Layout description={`AI에게 받은 추천을 붙여넣으면, 같은 질문을 AI ${surfaceCount}곳에 매주 물어 온 GenRank.com 기록과 맞춰 봅니다. 여러 AI가 함께 말한 이름, 한 곳만 말한 이름, 빠진 이름이 바로 나옵니다.`}>
+  <section class="hero wrap wrap-wide" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="hero-kicker">결제·예약하기 전에 10초</p>
+      <h1 id="hero-title" class="hero-title">AI가 추천해 준 그 이름,<br />다른 AI도 말할까요?</h1>
+      <p class="hero-lead">GenRank.com은 매주 AI {surfaceCount}곳에 같은 질문을 합니다. 내가 받은 답과 최근 4주 기록을 맞춰 보세요.</p>
+      <SourceLine weekStart={manifest.weekStart} example={manifest.source === 'fixtures'} />
+      <ol class="how">
+        <li>
+          <h2>질문 찾기</h2>
+          <SearchForm />
+        </li>
+        <li>
+          <h2>받은 답 붙여넣기</h2>
+          <span class="small muted">질문을 고르면 답을 넣는 칸이 열려요. 붙여넣은 답은 이 브라우저 안에서만 읽습니다.</span>
+        </li>
+      </ol>
+    </div>
+
+    {featured && demo && (
+      <aside class="demo" aria-labelledby="demo-title">
+        <div class="demo-label"><span class="tag tag-solo">예시</span> {shortDate(featured.record.weekStart)} 시작 주 · {demo.example.name} 답</div>
+        <h2 id="demo-title">“{featured.record.question.text}”</h2>
+        <p class="small muted">답에 나온 이름을 최근 4주 기록과 맞춰 봤어요.</p>
+        <table class="matrix sample" style={`--n:${featured.surfaces.length}`} role="table">
+          <caption class="visually-hidden">예시 답에 있는 이름과 최근 4주 AI별 언급 횟수</caption>
+          <thead role="rowgroup"><tr role="row"><th class="visually-hidden" scope="col" role="columnheader">이름</th><SurfaceHead surfaces={featured.surfaces} /></tr></thead>
+          <tbody role="rowgroup">
+            {demoRows.map((b) => (
+              <tr role="row" class="item">
+                <th role="rowheader" scope="row">
+                  <span>{b.name}</span><TagBadge tag={b.tag} /><span>{b.saidBy}/{b.panel}곳</span>
+                </th>
+                <SurfaceCells surfaces={featured.surfaces} cells={b.cells} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="small muted">숫자는 최근 4주 동안 AI마다 4번씩 물어 그 이름이 나온 횟수입니다.{demoRows.some((row) => row.cells.some((cell) => cell.trials && cell.trials !== 4)) && ' 물은 횟수가 다르면 1/3처럼 표시합니다.'}</p>
+        {demo.verdict.missingLine && <p class="demo-missing">{demo.verdict.missingLine}</p>}
+        <a class="btn" href={`/q/${featured.record.question.slug}#checker`}>이 질문으로 내 답 맞춰 보기</a>
+      </aside>
+    )}
+    <p class="hero-ais small muted">물어 온 AI · {surfaceNames}</p>
+  </section>
+
+  {
+    split.length > 0 && (
+      <section class="wrap wrap-wide section" aria-labelledby="split-title">
+        <h2 id="split-title" class="section-title">AI마다 답이 엇갈린 질문</h2>
+        <p class="section-lead">최근 4주 동안 한 곳에서만 나온 이름의 비중이 높은 질문입니다.</p>
+        <ul class="split-list">
+          {split.map((q) => (
+            <li>
+              <a class="split-card card" href={`/q/${q.slug}`}>
+                <span class="small muted">
+                  {q.categoryName}
+                  {q.regionNameKo && ` · ${q.regionNameKo}`}
+                </span>
+                <span class="split-q">“{q.text}”</span>
+                <span class="split-stat">
+                  이름 {q.brands}개 중 <strong>{q.solo}개</strong>가 한 곳에서만 나왔어요
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="wrap wrap-wide section" id="topics" aria-labelledby="topics-title">
+    <h2 id="topics-title" class="section-title">주제 둘러보기</h2>
+    <p class="section-lead">매주 갱신되는 질문입니다. 고르고 받은 답을 붙여넣으세요.</p>
+    {[visibleCategories.slice(0, 6), visibleCategories.slice(6)].map((items, index) => {
+      if (!items.length) return null;
+      const list = (
+        <div class="topic-groups">
+      {
+        items.map((c) => (
+          <div class="topic-group">
+            <h3 class="topic-name">{c.nameKo}</h3>
+            <ul class="chips">
+              {c.questions.map((q) => (
+                <li>
+                  <a class="chip" href={`/q/${q.slug}`}>
+                    {q.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      </div>);
+      return index === 0 ? list : <details><summary>다른 주제 더 보기</summary>{list}</details>;
+    })}
+    <div class="topic-groups">
+      {
+        topics.regional.map((t) => (
+          <div class="topic-group">
+            <h3 class="topic-name">{t.leafNameKo} · 지역별</h3>
+            <ul class="chips">
+              {t.questions.map((q) => (
+                <li>
+                  <a class="chip" href={`/q/${q.slug}`}>
+                    {q.regionNameKo}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .hero {
+    padding-top: 28px;
+    display: grid;
+    gap: 28px;
+  }
+  @media (min-width: 960px) {
+    .hero {
+      padding-top: 56px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+      gap: 20px 48px;
+      align-items: start;
+    }
+  }
+  .hero-copy {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .hero-kicker {
+    margin: 0;
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .hero-title {
+    font-size: clamp(26px, 8vw, 48px);
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+  @media(min-width:960px) {
+    .hero-title { font-size: clamp(38px, calc(10vw - 56px), 48px); }
+  }
+  .hero-lead {
+    margin: 0;
+    font-size: 16px;
+    color: var(--ink-2);
+  }
+  @media (min-width: 560px) {
+    .hero-lead {
+      font-size: 17px;
+    }
+  }
+  .hero-ais { margin: 0; grid-column: 1/-1; }
+  .demo {
+    display: grid; gap: 10px; padding: 20px; min-width: 0;
+    background: var(--surface-2); border: 1px dashed var(--ink-3); border-radius: var(--radius);
+  }
+  .demo p { margin: 0; }
+  .demo-label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .demo h2 { font-size: 19px; text-wrap: balance; }
+  .demo-missing { font-weight: 700; font-size: 15px; }
+  .sample, .sample thead, .sample tbody { display: block; background: transparent; }
+  .sample thead { position: static; border-block: 1px solid var(--line-strong); }
+  .sample tr { display: grid; grid-template-columns: repeat(var(--n),minmax(0,1fr)); align-items: center; }
+  .sample .item { border-bottom: 1px solid var(--line-strong); padding-block: 6px; gap: 4px 0; }
+  .sample tbody th { grid-column: 1/-1; display: flex; align-items: center; gap: 8px; font-size: 15px; text-align: left; border: none; }
+  .sample tbody th span:last-child { margin-left: auto; flex-shrink: 0; font-size: 14px; }
+  .sample :global(.ai) { border: none; font-size: 12px; }
+  @media(max-width:559px) {
+    .demo { padding: 14px 10px; }
+    .sample :global(th.ai) { font-size: 11px; }
+  }
+  .split-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  @media (min-width: 900px) {
+    .split-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+  .split-card {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    padding: 14px 16px;
+    text-decoration: none;
+    height: 100%;
+  }
+  .split-card:hover {
+    border-color: var(--ink-3);
+  }
+  .split-q {
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .split-stat {
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .split-stat strong {
+    color: var(--solo);
+  }
+  .topic-groups {
+    display: grid;
+    gap: 18px;
+  }
+  @media (min-width: 900px) {
+    .topic-groups {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 40px;
+    }
+  }
+  .topic-name {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: var(--ink-2);
+  }
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .chip:hover {
+    border-color: var(--ink-3);
+  }
+  .how { list-style: none; counter-reset: how; margin: 14px 0 0; padding: 0; }
+  .how li { position: relative; counter-increment: how; padding-left: 42px; display: grid; gap: 8px; }
+  .how h2 { font-size: 19px; line-height: 30px; }
+  .how li:first-child { padding-bottom: 24px; }
+  .how li:first-child::after { content: ''; position: absolute; left: 14px; top: 30px; bottom: 0; border-left: 1px solid var(--line-strong); }
+  .how li::before {
+    content: counter(how); position: absolute; left: 0; top: 0; font-size: 15px;
+    width: 30px; height: 30px; border: 1px solid var(--accent); border-radius: 50%;
+    display: grid; place-items: center; color: var(--accent); font-weight: 800;
+  }
+  .how li:first-child::before { background: var(--accent); color: var(--accent-ink); }
+  .topic-groups { margin-block: 18px; }
+  details summary { color: var(--ink-2); }
+</style>
