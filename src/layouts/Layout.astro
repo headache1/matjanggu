@@ -17,6 +17,8 @@ const { title, description, weekStart = manifest.weekStart, stale = null } = Ast
 const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} — AI가 추천한 이름, 다른 AI도 말할까`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
 const repo = repoUrl();
+const pathname = Astro.url.pathname;
+const isAbout = pathname === '/about' || pathname === '/about/';
 ---
 
 <!doctype html>
@@ -37,10 +39,11 @@ const repo = repoUrl();
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/og.png', Astro.site ?? Astro.url).toString()} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#d2491f" />
+    <meta name="theme-color" content="#c43a10" />
     {example && <meta name="robots" content="noindex" />}
   </head>
   <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     {
       example && (
         <div class="example-banner" role="note">
@@ -51,12 +54,12 @@ const repo = repoUrl();
     <header class="site-header">
       <div class="wrap wrap-wide header-inner">
         <a class="brand" href="/" aria-label="맞장구 첫 화면">
-          <img src="/favicon.svg" alt="" width="34" height="34" />
+          <img src="/favicon.svg" alt="" width="30" height="30" />
           <span class="brand-name">맞장구</span>
         </a>
         <nav aria-label="주요 메뉴" class="nav">
           <a href="/#topics">주제 둘러보기</a>
-          <a href="/about">숫자 읽는 법</a>
+          <a href="/about" aria-current={isAbout ? 'page' : undefined}>숫자 읽는 법</a>
         </nav>
       </div>
     </header>
@@ -64,12 +67,14 @@ const repo = repoUrl();
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="wrap wrap-wide">
-        <SourceLine weekStart={weekStart} methodologyVersion={manifest.methodologyVersion} example={example} stale={stale} />
-        <p class="small muted footer-note">
-          맞장구는 GenRank.com이 공개한 데이터로 만든 개인 프로젝트입니다. GenRank.com이 이 서비스나 특정 브랜드를 보증하지 않습니다.
-          여러 AI가 함께 말한다는 것은 자주 추천된다는 사실이지 품질 보증이 아닙니다.
-        </p>
+      <div class="wrap wrap-wide footer-inner">
+        <div class="footer-meta">
+          <SourceLine weekStart={weekStart} methodologyVersion={manifest.methodologyVersion} example={example} stale={stale} />
+          <p class="small muted footer-note">
+            맞장구는 GenRank.com이 공개한 데이터로 만든 개인 프로젝트입니다. GenRank.com이 이 서비스나 특정 브랜드를 보증하지 않습니다.
+            여러 AI가 함께 말한다는 것은 자주 추천된다는 사실이지 품질 보증이 아닙니다.
+          </p>
+        </div>
         <p class="small muted footer-links">
           <a href="/about">계산 방법과 한계</a>
           {repo && <a href={repo} rel="noopener">소스 코드</a>}
@@ -79,73 +84,118 @@ const repo = repoUrl();
   </body>
 </html>
 
-<style is:global>
-  .wrap-wide {
-    max-width: 1040px;
-  }
-</style>
-
 <style>
-  .example-banner {
-    background: #a82f15;
-    color: #fff;
-    text-align: center;
-    font-weight: 700;
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--ink-primary);
+    color: var(--paper);
+    border-radius: var(--radius-xs);
     font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    left: 16px;
+  }
+  .example-banner {
+    background: #9e2d13;
+    color: #ffffff;
+    text-align: center;
+    font-weight: 650;
+    font-size: 13.5px;
     padding: 8px 16px;
     line-height: 1.4;
   }
   .site-header {
-    border-bottom: 1px solid var(--line);
-    background: var(--bg);
+    border-bottom: 1px solid var(--rule-hairline);
+    background: var(--paper);
   }
   .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 68px;
+    min-height: 64px;
     gap: 12px;
   }
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     text-decoration: none;
-    font-weight: 890;
-    font-size: 24px;
-    letter-spacing: -.07em;
+    font-weight: 840;
+    font-size: 22px;
+    letter-spacing: -0.038em;
     min-height: 44px;
+    color: var(--ink-primary);
+  }
+  .brand img {
+    display: block;
+    flex: none;
   }
   .nav {
     display: flex;
+    align-items: center;
     gap: 4px;
   }
   .nav a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0 10px;
-    font-size: 15px;
-    color: var(--ink-2);
+    padding: 0 12px;
+    border-radius: var(--radius-xs);
+    font-size: 14.5px;
+    font-weight: 560;
+    color: var(--ink-secondary);
     text-decoration: none;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
   }
   .nav a:hover {
-    color: var(--ink);
+    color: var(--ink-primary);
+    background: var(--paper-subtle);
+  }
+  .nav a[aria-current='page'] {
+    color: var(--stamp);
+    font-weight: 680;
+    background: var(--stamp-wash);
   }
   @media (max-width: 480px) {
-    .nav a { font-size: 14px; padding-inline: 5px; }
-    .brand { font-size: 21px; gap: 5px; }
+    .header-inner {
+      min-height: 58px;
+    }
+    .nav a {
+      font-size: 14px;
+      padding-inline: 8px;
+    }
+    .brand {
+      font-size: 20px;
+      gap: 7px;
+    }
   }
   .site-footer {
-    border-top: 1px solid var(--line);
-    margin-top: 56px;
-    padding: 24px 0 40px;
+    border-top: 1px solid var(--rule-hairline);
+    background: var(--paper-subtle);
+    margin-top: 72px;
+    padding: 28px 0 40px;
+  }
+  .footer-inner {
+    display: grid;
+    gap: 10px;
   }
   .footer-note {
-    margin: 12px 0 8px;
+    margin: 10px 0 0;
+    line-height: 1.65;
+    max-width: 68ch;
+    color: var(--ink-tertiary);
   }
   .footer-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 16px;
     margin: 0;
   }
@@ -153,5 +203,12 @@ const repo = repoUrl();
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    text-decoration-color: var(--rule-strong);
+  }
+  .footer-links a:hover {
+    color: var(--ink-primary);
+    text-decoration-color: var(--ink-primary);
   }
 </style>

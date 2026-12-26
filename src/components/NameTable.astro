@@ -7,35 +7,50 @@ import { genrankEntityUrl } from '../site';
 import TagBadge from './TagBadge.astro';
 import SurfaceHead from './SurfaceHead.astro';
 import SurfaceCells from './SurfaceCells.astro';
-interface Props { view: QuestionView }
+interface Props {
+  view: QuestionView;
+}
 const { view } = Astro.props;
 const { surfaces, brands, record, rankingWeek, categoryName } = view;
 const panel = surfaces.length;
 const answered = panel - view.emptyAnswers.length;
 const ranges = { together: `${togetherThreshold(panel)}곳 이상`, split: splitRange(panel), solo: '1곳', thin: '측정 AI 3곳 미만' };
 const groups = [...new Set(brands.map((b) => b.tag))];
-const retired = [['serpapi/bing-copilot', 'Copilot'], ['serpapi/google-ai-mode', '구글 AI 모드']]
+const retired = [
+  ['serpapi/bing-copilot', 'Copilot'],
+  ['serpapi/google-ai-mode', '구글 AI 모드'],
+]
   .filter(([id]) => record.history?.some((p) => p.modelId === id) && !surfaces.some((s) => s.modelId === id))
   .map(([, name]) => name);
 ---
-<div id="comparison">
-  <p class="small muted">최근 4주 동안 더 많은 AI가 언급한 이름부터 보여 드려요. GenRank.com 순위와 다를 수 있어요.</p>
-  <p class="legend small">칸의 숫자는 4번 물어 나온 횟수입니다. 횟수가 다르면 1/3처럼 표시합니다.</p>
-  <div class="keys">
-    <span><i class="dot dot-full"></i> 절반 이상</span><span><i class="dot dot-half"></i> 한 번 이상, 절반 미만</span>
-    <span><i class="dot dot-none"></i> 언급 없음</span><span><i class="dot dot-unmeasured"></i> 측정 안 됨</span>
+
+<div id="comparison" class="comparison">
+  <p class="small muted intro-note">최근 4주 동안 더 많은 AI가 언급한 이름부터 보여 드려요. GenRank.com 순위와 다를 수 있어요.</p>
+
+  <div class="legend-bar">
+    <p class="legend small">칸의 숫자는 4번 물어 나온 횟수입니다. 횟수가 다르면 1/3처럼 표시합니다.</p>
+    <div class="keys" aria-label="기호 설명">
+      <span><i class="dot dot-full" aria-hidden="true"></i> 절반 이상</span>
+      <span><i class="dot dot-half" aria-hidden="true"></i> 한 번 이상, 절반 미만</span>
+      <span><i class="dot dot-none" aria-hidden="true"></i> 언급 없음</span>
+      <span><i class="dot dot-unmeasured" aria-hidden="true"></i> 측정 안 됨</span>
+    </div>
   </div>
+
   <div class="tools" hidden>
     <label for="filter">이름으로 찾기</label>
     <input type="search" id="filter" autocomplete="off" spellcheck="false" placeholder="이름 일부를 입력하세요" />
   </div>
+
   <div class="views" role="group" aria-label="표에 표시할 이름" hidden>
     <button type="button" data-view="mine"></button>
     <button type="button" data-view="missing"></button>
     <button type="button" data-view="all"></button>
   </div>
-  <p class="small muted" id="missing-help" tabindex="-1" hidden>답에 있는데 표기가 다르면 그 이름을 체크해 주세요.</p>
-  <table class:list={["matrix names", { sparse: panel < 4 }]} role="table" style={`--n:${panel};--span:${12 / panel}`}>
+
+  <p class="small missing-help" id="missing-help" tabindex="-1" hidden>답에 있는데 표기가 다르면 그 이름을 체크해 주세요.</p>
+
+  <table class:list={['matrix names', { sparse: panel < 4 }]} role="table" style={`--n:${panel};--span:${12 / panel}`}>
     <caption class="visually-hidden">AI별로 이름을 말한 횟수, 최근 4주</caption>
     <thead role="rowgroup">
       <tr role="row">
@@ -46,107 +61,568 @@ const retired = [['serpapi/bing-copilot', 'Copilot'], ['serpapi/google-ai-mode',
         <th role="columnheader" scope="col" class="meta">기록</th>
       </tr>
     </thead>
-    {groups.map((tag) => (
-      <tbody role="rowgroup" data-group={tag}>
-        <tr class="group" role="row" tabindex="-1">
-          <th role="rowheader" colspan={panel + 4}><TagBadge tag={tag} /> {ranges[tag]} · <span data-size>{brands.filter((b) => b.tag === tag).length}</span>개</th>
-        </tr>
-        {brands.filter((b) => b.tag === tag).map((b) => (
-          <>
-            <tr role="row" class="item" data-brand-id={b.id} data-tag={tag}>
-              <td role="cell" class="pick">
-                <input type="checkbox" data-toggle={b.id} aria-label={`${b.name} 내 답에 있음`} hidden />
-              </td>
-              <th scope="row" role="rowheader" class="left name"><span>{b.name}{b.isNew && <small class="new">이번 주 처음</small>}</span></th>
-              <td role="cell" class="said"><b>{b.saidBy}</b>/{panel}곳</td>
-              <SurfaceCells surfaces={surfaces} cells={b.cells} />
-              <td role="cell" class="expand">
-                <button type="button" aria-controls={`detail-${b.id}`} aria-expanded="false" aria-label={`${b.name} 자세히`} hidden>
-                  <span>자세히</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.7" fill="none" /></svg>
-                </button>
-              </td>
-            </tr>
-            <tr class="detail" role="row" id={`detail-${b.id}`}>
-              <td role="cell" colspan={panel + 4}>
-                <a href={genrankEntityUrl(b.slug)} rel="noopener">{b.name} · GenRank.com</a>
-                <p>최근 4주 {b.saidBy}곳 · 이번 주 {answered === 0 ? '답 없음' : answered === panel ? `${b.saidThisWeek}곳` : `답한 ${answered}곳 중 ${b.saidThisWeek}곳`} ({shortDate(record.weekStart)} 시작)</p>
-                <p>4주 동안 {b.totalTrials}번 물어 {b.totalMentions}번 나왔어요.</p>
-                {b.ranking && rankingWeek && <p>{categoryName} · {shortDate(rankingWeek.weekStart)} 에디션 AI 추천 순위 {b.ranking.rank}위
-                  {b.ranking.previousRank !== null ? ` (지난 에디션 ${b.ranking.previousRank}위)` : ' (지난 에디션 비교 없음)'}</p>}
-                {b.trail && (
-                  <div class="trail">
-                    <strong>주별로 말한 AI 수</strong> · 지금 비교하는 {panel}곳 기준
-                    <ol>
-                      {b.trail.map((w) => (
-                        <li>
-                          <span>{w.weekStart.split('-').slice(1).map(Number).join('/')}</span>
-                          <span class="bar" aria-hidden="true"><i style={`height:${w.panel ? 100 * (w.saidBy ?? 0) / w.panel : 0}%`} /></span>
-                          <b>{w.saidBy === null ? '기록 없음' : `${w.saidBy}/${w.panel}`}</b>
-                        </li>
-                      ))}
-                    </ol>
-                    {retired.length > 0 && <small>현재 측정하지 않는 {retired.join(' · ')} 기록은 뺐습니다.</small>}
-                  </div>
-                )}
-              </td>
-            </tr>
-          </>
-        ))}
-      </tbody>
-    ))}
+    {
+      groups.map((tag) => (
+        <tbody role="rowgroup" data-group={tag}>
+          <tr class="group" role="row" tabindex="-1">
+            <th role="rowheader" colspan={panel + 4}>
+              <span class="group-bar">
+                <TagBadge tag={tag} />
+                <span class="group-meta">
+                  {ranges[tag]} · <span data-size>{brands.filter((b) => b.tag === tag).length}</span>개
+                </span>
+              </span>
+            </th>
+          </tr>
+          {brands
+            .filter((b) => b.tag === tag)
+            .map((b) => (
+              <>
+                <tr role="row" class="item" data-brand-id={b.id} data-tag={tag}>
+                  <td role="cell" class="pick">
+                    <input type="checkbox" data-toggle={b.id} aria-label={`${b.name} 내 답에 있음`} hidden />
+                  </td>
+                  <th scope="row" role="rowheader" class="left name">
+                    <span>
+                      {b.name}
+                      {b.isNew && <small class="new">이번 주 처음</small>}
+                    </span>
+                  </th>
+                  <td role="cell" class="said">
+                    <b>{b.saidBy}</b>
+                    <span class="denom">/{panel}곳</span>
+                  </td>
+                  <SurfaceCells surfaces={surfaces} cells={b.cells} />
+                  <td role="cell" class="expand">
+                    <button type="button" aria-controls={`detail-${b.id}`} aria-expanded="false" aria-label={`${b.name} 자세히`} hidden>
+                      <span>자세히</span>
+                      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none">
+                        <path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="detail" role="row" id={`detail-${b.id}`}>
+                  <td role="cell" colspan={panel + 4}>
+                    <div class="detail-inner">
+                      <div class="detail-top">
+                        <a href={genrankEntityUrl(b.slug)} rel="noopener">
+                          <span>{b.name} · GenRank.com</span>
+                          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                            <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </a>
+                      </div>
+                      <div class="detail-facts">
+                        <p>
+                          최근 4주 <strong>{b.saidBy}곳</strong> · 이번 주{' '}
+                          <strong>
+                            {answered === 0 ? '답 없음' : answered === panel ? `${b.saidThisWeek}곳` : `답한 ${answered}곳 중 ${b.saidThisWeek}곳`}
+                          </strong>{' '}
+                          ({shortDate(record.weekStart)} 시작)
+                        </p>
+                        <p>
+                          4주 동안 <strong>{b.totalTrials}번</strong> 물어 <strong>{b.totalMentions}번</strong> 나왔어요.
+                        </p>
+                        {b.ranking && rankingWeek && (
+                          <p>
+                            {categoryName} · {shortDate(rankingWeek.weekStart)} 에디션 AI 추천 순위 <strong>{b.ranking.rank}위</strong>
+                            {b.ranking.previousRank !== null ? ` (지난 에디션 ${b.ranking.previousRank}위)` : ' (지난 에디션 비교 없음)'}
+                          </p>
+                        )}
+                      </div>
+                      {b.trail && (
+                        <div class="trail">
+                          <p class="trail-head">
+                            <strong>주별로 말한 AI 수</strong> · 지금 비교하는 {panel}곳 기준
+                          </p>
+                          <ol>
+                            {b.trail.map((w) => (
+                              <li class:list={{ empty: w.saidBy === null }}>
+                                <span class="trail-date">{w.weekStart.split('-').slice(1).map(Number).join('/')}</span>
+                                <span class="bar" aria-hidden="true">
+                                  <i style={`height:${w.panel ? (100 * (w.saidBy ?? 0)) / w.panel : 0}%`} />
+                                </span>
+                                <b class="trail-val">{w.saidBy === null ? '기록 없음' : `${w.saidBy}/${w.panel}`}</b>
+                              </li>
+                            ))}
+                          </ol>
+                          {retired.length > 0 && <small class="trail-note">현재 측정하지 않는 {retired.join(' · ')} 기록은 뺐습니다.</small>}
+                        </div>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              </>
+            ))}
+        </tbody>
+      ))
+    }
   </table>
+
   <p id="no-rows" role="status" hidden>조건에 맞는 이름이 없어요. 다른 이름으로 찾아보세요.</p>
   <button type="button" class="btn" id="more-names" hidden></button>
   <p class="small muted" id="spelling">표기가 다르면 같은 제품도 따로 셀 수 있어요.</p>
 </div>
 
 <style>
-  p { margin: 4px 0; }
-  .legend { margin-top: 12px; }
-  .keys, .keys span, .tools, .views { display: flex; align-items: center; gap: 6px; }
-  .keys { flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--ink-2); margin-bottom: 16px; }
-  .tools { font-size: 14px; gap: 12px; }
-  .tools input { width: min(60%, 320px); min-width: 0; }
-  .views { position: sticky; top: 0; z-index: 3; background: var(--bg); padding-block: 4px; }
-  button { background: transparent; font: inherit; color: inherit; cursor: pointer; min-height: 44px; border: none; }
-  .views button { padding: 0 12px; font-size: 14px; font-weight: 700; border-bottom: 3px solid transparent; }
-  .views [aria-pressed="true"] { color: var(--accent); border-color: currentColor; }
-  button:hover { background: var(--surface-2); }
-  .views:not([hidden]) ~ table thead { top: 52px; }
-  #missing-help { scroll-margin-top: 52px; margin-block: 8px; }
-  .group th { text-align: left; font-size: 13px; padding: 8px; background: var(--surface-2); }
-  .group, .item, input, button { scroll-margin-top: 112px; }
-  .item[data-mine="true"] { background: var(--accent-soft); }
-  .name { font-size: 15px; padding: 6px 8px 6px 0; }
-  .new { display: inline-block; font-weight: 500; margin-left: 6px; color: var(--ink-2); }
-  .said { font-size: 14px; }
-  .said b { font-size: 17px; }
-  .pick input { width: 44px; height: 44px; margin: 0; display: block; cursor: pointer; appearance: none; position: relative; }
-  .pick input::before { content: ''; position: absolute; inset: 13px; border: 1.5px solid var(--ink-3); border-radius: 4px; background: var(--surface); }
-  .pick input:checked::before { background: var(--accent); border-color: var(--accent); }
-  .pick input:checked::after { content: ''; position: absolute; left: 19px; top: 16px; width: 6px; height: 10px; transform: rotate(45deg); border: solid var(--accent-ink); border-width: 0 2px 2px 0; }
-  @media (forced-colors: active) { .pick input { appearance: auto; } .pick input::before, .pick input::after { display: none; } }
-  .expand button { display: inline-flex; align-items: center; justify-content: center; font-size: 13px; width: 100%; min-width: 44px; padding: 0; }
-  .expand [aria-expanded="true"] svg { transform: rotate(180deg); }
-  .detail td { padding: 4px 16px 12px; text-align: left; font-size: 14px; background: var(--surface-2); }
-  .detail a { font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; scroll-margin-top: 112px; }
-  .trail { margin-top: 12px; }
-  .trail ol { display: grid; grid-template-columns: repeat(8,1fr); margin: 8px 0; padding: 0; max-width: 660px; gap: 6px; }
-  .trail li { font-size: 14px; display: grid; gap:4px; justify-items: center; }
-  .bar { height: 55px; width: 22px; display: flex; align-items: end; background: var(--line); }
-  .bar i { width: 100%; background: var(--accent); }
-  .trail small { font-size: 13px; }
-  #more-names { width: 100%; margin: 12px 0; background: var(--surface); border: 1px solid var(--line-strong); }
-  @media(max-width:719px) {
-    .pick { grid-column: 1; grid-row: 1; }
-    .name { grid-column: 2 / -3; grid-row: 1; }
-    .new { display: inline-block; font-weight: 500; margin-left: 6px; color: var(--ink-2); }
-  .said { grid-column: -3; grid-row: 1; }
-    .expand { grid-row: 1; grid-column: -2; }
-    .expand span { display: none; }
-    .name span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .trail ol { grid-template-columns: repeat(4,1fr); }
-    .views { gap: 0; }
-    .views button { flex: auto; padding: 0 4px; font-size: 13px; }
+  .comparison p {
+    margin: 0;
+  }
+  .intro-note {
+    margin-bottom: 14px;
+  }
+
+  /* ---- Legend Bar ---- */
+  .legend-bar {
+    display: grid;
+    gap: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-sm);
+    background: var(--paper-subtle);
+  }
+  .legend {
+    color: var(--ink-secondary);
+    font-size: 13.5px;
+  }
+  .keys {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    font-size: 13px;
+    color: var(--ink-tertiary);
+  }
+  .keys span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ---- Filter & Sticky View Tabs ---- */
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .tools label {
+    font-weight: 640;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+  .tools input {
+    width: min(100%, 340px);
+    min-width: 0;
+    min-height: 44px;
+    background: var(--paper);
+  }
+  .views {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--paper);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--rule-hairline);
+  }
+  .views button {
+    background: transparent;
+    font: inherit;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    min-height: 44px;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: 680;
+    font-variant-numeric: tabular-nums;
+    border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+  .views button:hover {
+    color: var(--ink-primary);
+    background: var(--paper-subtle);
+  }
+  .views [aria-pressed='true'] {
+    color: var(--stamp);
+    border-bottom-color: var(--stamp);
+  }
+  .views:not([hidden]) ~ table thead {
+    top: 53px;
+  }
+
+  .missing-help {
+    scroll-margin-top: 60px;
+    margin: 10px 0 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--stamp-wash);
+    border: 1px solid var(--stamp-border);
+    color: var(--ink-primary);
+    font-weight: 560;
+  }
+
+  /* ---- Comparison Matrix Table ---- */
+  .names {
+    border-left: 1px solid var(--rule-hairline);
+    border-right: 1px solid var(--rule-hairline);
+  }
+  .group th {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 12px;
+    background: var(--paper-subtle);
+    border-bottom: 1px solid var(--rule-standard);
+  }
+  .group-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .group-meta {
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .group,
+  .item,
+  input,
+  button {
+    scroll-margin-top: 116px;
+  }
+
+  .item {
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .item:hover {
+    background: var(--paper-hover);
+  }
+  .item[data-mine='true'] {
+    background: var(--stamp-wash);
+  }
+
+  /* Semantic dot tints paired with dot geometry & numeric count */
+  .item[data-tag='together'] :global(.dot-full),
+  .item[data-tag='together'] :global(.dot-half) {
+    color: var(--chorus-together);
+  }
+  .item[data-tag='split'] :global(.dot-full),
+  .item[data-tag='split'] :global(.dot-half) {
+    color: var(--chorus-split);
+  }
+  .item[data-tag='solo'] :global(.dot-full),
+  .item[data-tag='solo'] :global(.dot-half) {
+    color: var(--chorus-solo);
+  }
+
+  .name {
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--ink-primary);
+    padding: 8px 10px 8px 6px;
+  }
+  .new {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 620;
+    margin-left: 7px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--paper-inset);
+    color: var(--ink-secondary);
+    vertical-align: middle;
+  }
+  .said {
+    font-size: 13.5px;
+    color: var(--ink-tertiary);
+    white-space: nowrap;
+  }
+  .said b {
+    font-size: 16.5px;
+    font-weight: 760;
+    color: var(--ink-primary);
+  }
+  .said .denom {
+    color: var(--ink-tertiary);
+  }
+
+  /* Checkbox with 44x44px hit target */
+  .pick input {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto;
+    display: block;
+    cursor: pointer;
+    appearance: none;
+    position: relative;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .pick input::before {
+    content: '';
+    position: absolute;
+    inset: 13px;
+    border: 1.5px solid var(--rule-strong);
+    border-radius: 5px;
+    background: var(--paper);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+  .pick input:hover::before {
+    border-color: var(--stamp);
+  }
+  .pick input:checked::before {
+    background: var(--stamp);
+    border-color: var(--stamp);
+  }
+  .pick input:checked::after {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 15.5px;
+    width: 5.5px;
+    height: 9.5px;
+    transform: rotate(45deg);
+    border: solid var(--stamp-ink);
+    border-width: 0 2px 2px 0;
+  }
+  @media (forced-colors: active) {
+    .pick input {
+      appearance: auto;
+    }
+    .pick input::before,
+    .pick input::after {
+      display: none;
+    }
+  }
+
+  .expand button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    width: 100%;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 4px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .expand button:hover {
+    color: var(--ink-primary);
+  }
+  .expand button svg {
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+  .expand [aria-expanded='true'] {
+    color: var(--stamp);
+  }
+  .expand [aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  /* ---- Expanded Detail Drawer ---- */
+  .detail td {
+    padding: 0;
+    text-align: left;
+    font-size: 14px;
+    background: var(--paper-subtle);
+    border-bottom: 1px solid var(--rule-standard);
+  }
+  .detail-inner {
+    padding: 14px 20px 18px;
+    display: grid;
+    gap: 10px;
+  }
+  .detail-top a {
+    font-weight: 720;
+    font-size: 15px;
+    color: var(--ink-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    margin-block: -10px;
+    text-decoration-color: var(--rule-strong);
+    scroll-margin-top: 116px;
+  }
+  .detail-top a:hover {
+    color: var(--stamp);
+    text-decoration-color: var(--stamp);
+  }
+  .detail-facts {
+    display: grid;
+    gap: 4px;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+  .detail-facts strong {
+    color: var(--ink-primary);
+    font-weight: 680;
+  }
+  .trail {
+    margin-top: 4px;
+    padding: 14px 16px;
+    background: var(--paper);
+    border-radius: var(--radius-sm);
+    display: grid;
+    gap: 10px;
+  }
+  .trail-head {
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+  .trail-head strong {
+    color: var(--ink-primary);
+  }
+  .trail ol {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    max-width: 660px;
+    gap: 8px;
+  }
+  .trail li {
+    font-size: 13px;
+    display: grid;
+    gap: 5px;
+    justify-items: center;
+  }
+  .trail-date {
+    color: var(--ink-tertiary);
+    font-size: 12px;
+  }
+  .bar {
+    height: 52px;
+    width: 24px;
+    display: flex;
+    align-items: flex-end;
+    background: var(--paper-inset);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar i {
+    width: 100%;
+    background: var(--stamp);
+    border-radius: 3px 3px 0 0;
+  }
+  .trail-val {
+    font-size: 13px;
+    font-weight: 680;
+    color: var(--ink-primary);
+  }
+  .trail li.empty .trail-val {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+  .trail-note {
+    font-size: 12.5px;
+    color: var(--ink-tertiary);
+  }
+
+  #no-rows {
+    margin: 16px 0;
+    padding: 20px;
+    text-align: center;
+    background: var(--paper-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--ink-secondary);
+    font-size: 14.5px;
+  }
+  #more-names {
+    width: 100%;
+    margin: 14px 0 8px;
+    background: var(--paper);
+    border: 1px solid var(--rule-standard);
+  }
+  #spelling {
+    margin-top: 10px;
+    color: var(--ink-tertiary);
+  }
+
+  @media (max-width: 719px) {
+    .legend-bar {
+      padding: 12px;
+    }
+    .tools {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .tools input {
+      width: 100%;
+    }
+    .names {
+      border-left: none;
+      border-right: none;
+    }
+    .pick {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .name {
+      grid-column: 2 / -3;
+      grid-row: 1;
+      padding: 6px 4px 6px 0;
+    }
+    .said {
+      grid-column: -3;
+      grid-row: 1;
+    }
+    .expand {
+      grid-row: 1;
+      grid-column: -2;
+    }
+    .expand span {
+      display: none;
+    }
+    .name span {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .item td.ai {
+      background: var(--paper-subtle);
+      padding: 6px 0;
+    }
+    .item[data-mine='true'] td.ai {
+      background: rgba(196, 58, 16, 0.06);
+    }
+    .detail-inner {
+      padding: 12px 14px 16px;
+    }
+    .trail ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px 6px;
+    }
+    .views {
+      gap: 0;
+    }
+    .views button {
+      flex: 1 1 auto;
+      padding: 0 6px;
+      font-size: 13px;
+    }
   }
 </style>

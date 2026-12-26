@@ -31,19 +31,21 @@ const suggestions = topics.categories
 ---
 
 <section class="state wrap" role="status" data-state={code}>
-  <h1 class="state-title">{msg.title}</h1>
-  <p class="muted">{msg.body}</p>
-  {msg.retry && retryHref && <a class="btn btn-primary" href={retryHref}>다시 시도</a>}
+  <div class="state-card">
+    <h1 class="state-title">{msg.title}</h1>
+    <p class="muted">{msg.body}</p>
+    {msg.retry && retryHref && <a class="btn btn-primary" href={retryHref}>다시 시도</a>}
+  </div>
   {
     suggestions.length > 0 && (
       <div class="state-suggest">
-        <p class="small muted">바로 볼 수 있는 주제</p>
+        <p class="small muted suggest-label">바로 볼 수 있는 주제</p>
         <ul>
           {suggestions.map((s) => (
             <li>
-              <a href={`/q/${s.slug}`}>
-                <span class="small muted">{s.category}</span>
-                <br />“{s.text}”
+              <a class="card" href={`/q/${s.slug}`}>
+                <span class="small suggest-cat">{s.category}</span>
+                <span class="suggest-q">“{s.text}”</span>
               </a>
             </li>
           ))}
@@ -57,30 +59,55 @@ const suggestions = topics.categories
   .state {
     padding-top: 40px;
     display: grid;
-    gap: 12px;
+    gap: 24px;
+  }
+  .state-card {
+    padding: 24px;
+    background: var(--paper-subtle);
+    border-radius: var(--radius);
+    display: grid;
+    gap: 10px;
   }
   .state-title {
     font-size: 24px;
+    font-weight: 760;
   }
   .state p {
     margin: 0;
   }
   .state .btn {
     justify-self: start;
+    margin-top: 4px;
+  }
+  .suggest-label {
+    font-weight: 620;
+    margin-bottom: 10px;
   }
   .state-suggest ul {
     list-style: none;
     padding: 0;
     margin: 8px 0 0;
     display: grid;
-    gap: 8px;
+    gap: 10px;
   }
   .state-suggest a {
-    display: block;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
+    display: grid;
+    gap: 4px;
+    padding: 15px 18px;
     text-decoration: none;
-    background: var(--surface);
+    transition: background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .state-suggest a:hover {
+    background: var(--paper-subtle);
+    box-shadow: var(--shadow-lift);
+  }
+  .suggest-cat {
+    font-weight: 660;
+    color: var(--stamp);
+  }
+  .suggest-q {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--ink-primary);
   }
 </style>

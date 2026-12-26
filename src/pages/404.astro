@@ -5,23 +5,34 @@ import SearchForm from '../components/SearchForm.astro';
 
 <Layout title="페이지를 찾을 수 없어요" description="주소가 바뀌었거나 없는 페이지입니다.">
   <div class="wrap nf">
-    <h1>페이지를 찾을 수 없어요</h1>
-    <p class="muted">주소가 바뀌었거나 없는 페이지입니다. AI에게 한 질문으로 다시 찾아보세요.</p>
-    <SearchForm />
-    <p><a href="/">첫 화면으로</a></p>
+    <div class="nf-card">
+      <h1>페이지를 찾을 수 없어요</h1>
+      <p class="muted">주소가 바뀌었거나 없는 페이지입니다. AI에게 한 질문으로 다시 찾아보세요.</p>
+      <SearchForm />
+      <p class="nf-home"><a class="btn" href="/">첫 화면으로</a></p>
+    </div>
   </div>
 </Layout>
 
 <style>
   .nf {
-    padding-top: 40px;
+    padding-top: 48px;
+  }
+  .nf-card {
+    padding: 28px 26px;
+    background: var(--paper-subtle);
+    border-radius: var(--radius-lg);
     display: grid;
     gap: 14px;
   }
   .nf h1 {
     font-size: 26px;
+    font-weight: 780;
   }
   .nf p {
     margin: 0;
+  }
+  .nf-home {
+    margin-top: 4px;
   }
 </style>

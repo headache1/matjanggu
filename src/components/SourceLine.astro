@@ -23,17 +23,17 @@ const { weekStart, methodologyVersion, example, stale, class: className } = Astr
       <span>
         출처: <a href={GENRANK_URL} rel="noopener">GenRank.com</a>
       </span>
-      <span aria-hidden="true">·</span>
+      <span class="sep" aria-hidden="true">·</span>
       <span>측정 주 시작일 {weekStart}</span>
       {methodologyVersion && (
         <>
-          <span aria-hidden="true">·</span>
+          <span class="sep" aria-hidden="true">·</span>
           <span>방법론 {methodologyVersion}</span>
         </>
       )}
       {stale && (
         <>
-          <span aria-hidden="true">·</span>
+          <span class="sep" aria-hidden="true">·</span>
           <span>{kstStamp(stale)}에 계산된 값</span>
         </>
       )}
@@ -45,17 +45,27 @@ const { weekStart, methodologyVersion, example, stale, class: className } = Astr
   .source-line {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 8px;
+    align-items: center;
+    gap: 2px 7px;
     margin: 0;
     font-size: 13px;
-    color: var(--ink-2);
+    color: var(--ink-tertiary);
+    font-variant-numeric: tabular-nums;
   }
   .source-line a {
-    font-weight: 700;
-    color: var(--ink);
+    font-weight: 680;
+    color: var(--ink-primary);
+    text-decoration-color: var(--rule-strong);
+  }
+  .source-line a:hover {
+    color: var(--stamp);
+    text-decoration-color: var(--stamp);
+  }
+  .sep {
+    color: var(--ink-muted);
   }
   .source-line-example {
-    color: var(--solo);
-    font-weight: 700;
+    color: var(--chorus-solo);
+    font-weight: 680;
   }
 </style>

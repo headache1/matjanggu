@@ -49,22 +49,26 @@ if (!blocked && !liveError) Astro.response.headers.set('CDN-Cache-Control', `pub
 ---
 
 <Layout title={query ? `“${query}” 찾기` : '질문 찾기'} description="AI에게 한 질문과 가장 가까운, GenRank.com이 매주 측정하는 질문을 찾습니다.">
-  <div class="wrap find">
-    <SearchForm value={query} />
+  <div class="find-band">
+    <div class="wrap">
+      <SearchForm value={query} />
+    </div>
+  </div>
 
+  <div class="wrap find">
     {blocked && <p class="notice">받은 답으로 보여 검색하지 않았어요. AI에게 한 질문만 짧게 적어 주세요.</p>}
     {blocked && <script is:inline>history.replaceState(null, '', location.pathname);</script>}
-    {tooShort && !blocked && <p class="muted">두 글자 이상 적어 주세요.</p>}
+    {tooShort && !blocked && <p class="muted short-hint">두 글자 이상 적어 주세요.</p>}
 
     {
       !tooShort && (
         <>
-          <h1 class="find-title">
-            {results.length > 0 ? `가까운 질문 ${results.length}개` : '가까운 질문을 찾지 못했어요'}
-          </h1>
-          <p class="muted small">
-            하나를 고르면 받은 답을 붙여넣을 수 있어요.
-          </p>
+          <div class="find-head">
+            <h1 class="find-title">
+              {results.length > 0 ? `가까운 질문 ${results.length}개` : '가까운 질문을 찾지 못했어요'}
+            </h1>
+            <p class="muted small">하나를 고르면 받은 답을 붙여넣을 수 있어요.</p>
+          </div>
           {liveError && <p class="notice small">{liveError}</p>}
           {[results, others].map((items, index) => {
             if (!items.length) return null;
@@ -73,28 +77,49 @@ if (!blocked && !liveError) Astro.response.headers.set('CDN-Cache-Control', `pub
                 {items.map((c) => (
                   <li>
                     <a class="candidate card" href={hrefOf(c)}>
-                      <span class="small muted">
-                        {c.categoryName}{c.regionNameKo && ` · ${c.regionNameKo}`}
-                        {!questions.has(c.slug) && ' · 열 때 불러옴'}
+                      <span class="candidate-body">
+                        <span class="candidate-meta small muted">
+                          <span class="candidate-cat">{c.categoryName}</span>
+                          {c.regionNameKo && <span>· {c.regionNameKo}</span>}
+                          {!questions.has(c.slug) && <span class="live-pill">열 때 불러옴</span>}
+                        </span>
+                        <span class="candidate-text">
+                          {c.regionId && !questions.has(c.slug) ? `${c.regionNameKo} ${c.categoryName} 추천` : `“${c.text}”`}
+                        </span>
                       </span>
-                      <span class="candidate-text">{c.regionId && !questions.has(c.slug)
-                        ? `${c.regionNameKo} ${c.categoryName} 추천` : `“${c.text}”`}</span>
+                      <svg class="candidate-arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
                     </a>
                   </li>
                 ))}
               </ul>
             );
-            return index === 0 ? list : <details><summary>같은 분야의 다른 질문 {items.length}개</summary>{list}</details>;
+            return index === 0 ? (
+              list
+            ) : (
+              <details class="other-results">
+                <summary class="other-summary">같은 분야의 다른 질문 {items.length}개</summary>
+                {list}
+              </details>
+            );
           })}
           {results.length === 0 && (
-            <div>
-              <p class="small muted">이 주제들은 바로 볼 수 있어요.</p>
+            <div class="fallback-block">
+              <p class="small muted fallback-lead">이 주제들은 바로 볼 수 있어요.</p>
               <ul class="candidates">
                 {fallback.map((f) => (
                   <li>
                     <a class="candidate card" href={`/q/${f.slug}`}>
-                      <span class="small muted">{f.category}</span>
-                      <span class="candidate-text">“{f.text}”</span>
+                      <span class="candidate-body">
+                        <span class="candidate-meta small muted">
+                          <span class="candidate-cat">{f.category}</span>
+                        </span>
+                        <span class="candidate-text">“{f.text}”</span>
+                      </span>
+                      <svg class="candidate-arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
                     </a>
                   </li>
                 ))}
@@ -108,22 +133,39 @@ if (!blocked && !liveError) Astro.response.headers.set('CDN-Cache-Control', `pub
 </Layout>
 
 <style>
+  .find-band {
+    background: var(--paper-subtle);
+    border-bottom: 1px solid var(--rule-hairline);
+    padding: 24px 0 22px;
+  }
   .find {
     padding-top: 28px;
     display: grid;
-    gap: 14px;
+    gap: 16px;
+  }
+  .find-head {
+    display: grid;
+    gap: 4px;
   }
   .find-title {
-    font-size: 22px;
-    margin-top: 12px;
+    font-size: 23px;
+    font-weight: 760;
   }
   .find p {
     margin: 0;
   }
+  .short-hint {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: var(--paper-subtle);
+  }
   .notice {
-    padding: 10px 12px;
+    padding: 12px 14px;
     border-radius: var(--radius-sm);
-    background: var(--split-soft);
+    background: var(--chorus-split-wash);
+    border: 1px solid var(--chorus-split-border);
+    color: var(--ink-primary);
+    line-height: 1.5;
   }
   .candidates {
     list-style: none;
@@ -133,16 +175,79 @@ if (!blocked && !liveError) Astro.response.headers.set('CDN-Cache-Control', `pub
     gap: 10px;
   }
   .candidate {
-    display: grid;
-    gap: 2px;
-    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
     text-decoration: none;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
   }
   .candidate:hover {
-    border-color: var(--ink-3);
+    background: var(--paper-subtle);
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-1px);
+  }
+  .candidate-body {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .candidate-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .candidate-cat {
+    font-weight: 660;
+    color: var(--stamp);
+  }
+  .live-pill {
+    display: inline-flex;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--paper-subtle);
+    border: 1px solid var(--rule-standard);
+    color: var(--ink-secondary);
+    font-size: 12px;
+    font-weight: 600;
   }
   .candidate-text {
     font-weight: 700;
-    font-size: 17px;
+    font-size: 16.5px;
+    color: var(--ink-primary);
+    line-height: 1.4;
+  }
+  .candidate-arrow {
+    color: var(--ink-muted);
+    flex: none;
+    transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .candidate:hover .candidate-arrow {
+    color: var(--stamp);
+    transform: translateX(3px);
+  }
+  .other-results {
+    margin-top: 6px;
+  }
+  .other-summary {
+    color: var(--ink-secondary);
+    font-size: 14.5px;
+    margin-bottom: 8px;
+  }
+  .fallback-block {
+    display: grid;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule-hairline);
+  }
+  .fallback-lead {
+    font-weight: 600;
   }
 </style>
